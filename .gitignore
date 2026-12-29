@@ -1,0 +1,7 @@
+*.iso
+*.img
+*.gguf
+chroot/
+image/
+*.deb
+.env
