@@ -1,0 +1,62 @@
+NovaOS 2027 Interface - macOS + Windows 11 fusion, original assets
+An OS for all Nepali
+Developed by ::Balram.Com.Np::
+
+This is an original layout inspired by two familiar ideas - a Mac-like
+top bar and dock, and a Windows-11-like centred Start - built on
+LXQt + Openbox + Plank (X11) and labwc (Wayland). It is NOT macOS or
+Windows, copies no Apple/Microsoft artwork, icons or code, and every
+NovaOS icon/wallpaper/theme here is original GPL-3.0-or-later work.
+
+LAYOUT
+- Top bar (LXQt panel, 34px, translucent dark #101827 at 82% opacity):
+  NovaOS menu + quick launch on the left; tray, volume, date/time
+  clock and show-desktop on the right, like a Mac menu bar.
+- Dock (Plank, bottom-centre, NovaOS theme): translucent dark rounded
+  dock, icon magnification on hover (Zoom 150%), running-app indicator
+  dots, tooltips, trash at the end. Start (nova-start) is the first
+  dock icon, Windows-11-style centred.
+- Window buttons: traffic lights on the LEFT of the titlebar
+  (red close, yellow minimise, green maximise) via the NovaOS
+  Openbox/labwc theme + titleLayout CIML (X11) / titlebar layout
+  close,iconify,maximize (Wayland).
+- Rounded corners: picom corner-radius 12 + soft shadows + light blur
+  on X11; labwc cornerRadius 10 + drop shadows on Wayland.
+- Icons: NovaOS squircle theme (Inherits Papirus,hicolor) set in both
+  LXQt (lxqt.conf icon_theme=NovaOS) and GTK (gtk-icon-theme-name=NovaOS).
+  Preview: /usr/share/doc/novaos/icon-preview.png
+- Wallpapers: novaos-wallpaper.png (dark, default) and
+  novaos-wallpaper-light.png (light Himalaya variant), both carrying
+  "NovaOS 2027 - An OS for all Nepali / Developed by ::Balram.Com.Np::".
+
+SHORTCUTS
+- Super                NovaOS Start (nova-start)
+- Super+Space          Nova AI Intent / Spotlight-style search
+- Super+A              Nova AI menu
+- Super+E              Files (PCManFM-Qt)
+- Super+Enter          Terminal (QTerminal)
+- Super+L              Lock screen
+- Super+D              Show desktop
+- Super+Left / Right   Snap window to left / right half (tiling)
+- Super+Up / Down      Maximise / restore
+- Alt+Tab              Switch windows
+- Alt+F4               Close window
+- Print                Screenshot (Flameshot)
+- Ctrl+Space           Switch Nepali Unicode keyboard (fcitx5 input
+                       method; handled by fcitx5, not the window
+                       manager, so it works inside every app)
+
+IMPLEMENTED vs APPROXIMATED (honest list)
+Implemented: translucent top bar, centred magnifying dock with running
+indicators, left traffic-light buttons in NovaOS colours, rounded
+corners + shadows (picom/labwc), snap tiling keys, original squircle
+icon theme, light+dark branded wallpapers.
+Approximated: top bar is an LXQt panel (no per-app global menu like
+macOS); dock magnification/indicators are Plank's, not Apple's;
+titlebar translucency is a solid dark colour with compositor blur
+around windows, not true vibrancy; Start is NovaOS's own menu, not a
+Windows 11 clone; no hot corners (Openbox/labwc have no native hot
+corners - use Super+D / Super+Space instead); labwc titlebar layout
+and Plank theme keys are best-effort and fall back gracefully if a
+version ignores them. Exact macOS/Windows behaviour would need their
+proprietary code, which NovaOS does not use.

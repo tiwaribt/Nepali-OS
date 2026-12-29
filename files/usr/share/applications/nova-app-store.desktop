@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=App Store
+Comment=Discover - Debian and Flatpak apps
+Exec=nova-app-store
+Icon=nova-store
+Categories=System;PackageManager;

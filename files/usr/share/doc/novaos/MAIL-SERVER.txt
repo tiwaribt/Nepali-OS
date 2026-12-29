@@ -1,0 +1,12 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+Mail server (Postfix + Dovecot + Rspamd + OpenDKIM + Roundcube)
+================================================================
+Preinstalled, OFF by default, localhost/dev mode first.
+Panel: nova-web-stack mail | mail-start | mail-stop | mail-dns DOMAIN
+Public mail needs: domain, static IP, PTR/rDNS, open ports (ISP may
+block 25), TLS, SPF/DKIM/DMARC, spam/abuse responsibility.
+No open relay, no default weak passwords, firewall deny-incoming
+until you explicitly open ports. ClamAV/SpamAssassin: nova-pack server.
+Mailpit dev catcher: nova-pack mail (official install guidance).

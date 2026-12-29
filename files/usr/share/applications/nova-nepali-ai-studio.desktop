@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=नेपाली AI Studio (Train + GGUF)
+Comment=Student Nepali AI training app - fine-tune and one-click compile to GGUF - Developed by ::Balram.Com.Np::
+Exec=nova-nepali-ai-studio menu
+Icon=nova-nepali-ai
+Categories=Education;Development;Science;

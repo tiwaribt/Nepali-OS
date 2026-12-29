@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Start
+Comment=Start menu - search, pinned apps, power
+Exec=nova-start
+Icon=nova-logo
+Categories=System;

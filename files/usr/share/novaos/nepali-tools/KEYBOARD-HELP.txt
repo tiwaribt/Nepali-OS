@@ -1,0 +1,24 @@
+नेपाली किबोर्ड सहायता / Nepali Keyboard Help
+NovaOS 2027 - Developed by ::Balram.Com.Np:: - An OS for all Nepali
+
+SWITCH KEYBOARD:  Ctrl + Space   (fcitx5: English <-> Nepali)
+NOTE: Super + Space opens the Nova AI Intent Bar in NovaOS - it does NOT
+switch keyboard. Use Ctrl+Space for Nepali typing.
+
+LAYOUTS (fcitx5, preinstalled):
+1. Nepali Traditional (नेपाली परम्परागत) - like the old Preeti layout,
+   best if you learned Preeti typing. Produces Unicode Devanagari.
+2. Nepali Romanized (नेपाली रोमनाइज्ड) - type in Roman letters
+   (mero naam -> मेरो नाम), best for beginners.
+Add/change layouts: fcitx5-configtool, or right-click the keyboard
+icon in the panel -> Configure. If fcitx5 is not running: fcitx5 -d
+
+ON-SCREEN KEYBOARD: run  nova-nepali-tools onboard  (launches onboard),
+or open "Onboard" from the app menu. Useful with mouse/touch only.
+
+PRINTABLE LAYOUT CHART: see KEYBOARD-CHART.txt in this folder
+(/usr/share/novaos/nepali-tools/KEYBOARD-CHART.txt) - print it and
+keep it beside your keyboard.
+TYPING LESSONS: see TYPING-TUTOR.txt in this folder.
+CONVERTERS: nova-nepali-tools roman "mero naam"  (Roman -> Unicode)
+            nova-nepali-tools preeti "g]kfn"     (Preeti -> Unicode)

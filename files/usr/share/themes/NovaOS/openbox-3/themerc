@@ -1,0 +1,50 @@
+# NovaOS 2027 Openbox/labwc theme - original, GPL-3.0-or-later
+# Dark translucent-look titlebar (solid colour; picom adds blur/rounding on X11,
+# labwc cornerRadius on Wayland). Traffic-light buttons sit LEFT via
+# titleLayout CIML in rc.xml: close=red, iconify=yellow, maximize=green.
+border.width: 1
+window.active.border.color: #334155
+window.inactive.border.color: #1e293b
+padding.width: 8
+padding.height: 6
+window.handle.width: 0
+window.client.padding.width: 0
+window.client.padding.height: 0
+window.active.title.bg: flat solid
+window.active.title.bg.color: #141c2e
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #1e293b
+window.active.label.text.color: #f8fafc
+window.inactive.label.text.color: #94a3b8
+window.label.text.justify: left
+window.active.button.unpressed.bg: flat solid
+window.active.button.unpressed.bg.color: #141c2e
+window.inactive.button.unpressed.bg: flat solid
+window.inactive.button.unpressed.bg.color: #1e293b
+window.active.button.close.unpressed.image.color: #ff5f57
+window.active.button.iconify.unpressed.image.color: #febc2e
+window.active.button.max.unpressed.image.color: #28c840
+window.active.button.shade.unpressed.image.color: #94a3b8
+window.active.button.desk.unpressed.image.color: #94a3b8
+window.active.button.pressed.image.color: #ffffff
+window.inactive.button.unpressed.image.color: #64748b
+menu.title.bg: flat solid
+menu.title.bg.color: #141c2e
+menu.title.text.color: #f8fafc
+menu.items.bg: flat solid
+menu.items.bg.color: #1e293b
+menu.items.text.color: #e2e8f0
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #c8102e
+menu.items.active.text.color: #ffffff
+menu.border.width: 1
+menu.border.color: #334155
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+menu.separator.color: #334155
+osd.bg: flat solid
+osd.bg.color: #141c2e
+osd.label.text.color: #f8fafc
+osd.border.width: 1
+osd.border.color: #334155

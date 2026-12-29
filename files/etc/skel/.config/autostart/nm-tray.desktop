@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Network Tray
+Exec=nm-tray
+Icon=network-wireless
+X-GNOME-Autostart-enabled=true

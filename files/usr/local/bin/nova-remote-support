@@ -1,0 +1,69 @@
+#!/bin/bash
+# Remote Support / रिमोट सहयोग - Developed by ::Balram.Com.Np::
+# Preinstalled open-source: Remmina + FreeRDP + VNC + GNOME Connections.
+# AnyDesk/TeamViewer are PROPRIETARY: not bundled in NovaOS ISO/source.
+# One-click install from official sources only, after warnings + confirmation.
+set -u
+warn() {
+cat <<'EOF'
+⚠ सुरक्षा चेतावनी / SCAM WARNING
+- अपरिचित व्यक्तिलाई AnyDesk/TeamViewer ID वा password कहिल्यै नदिनुहोस्।
+- बैंक/सरकार/पुलिसले फोन गरेर remote access कहिल्यै माग्दैनन्।
+- Never share your ID/password with unknown callers. Banks/government
+  never ask for remote access. If someone pressures you, hang up.
+- AnyDesk/TeamViewer: proprietary, free for personal/non-commercial use
+  only; commercial use needs a paid license. They install a privileged
+  background service. Keep unattended access OFF, enable 2FA.
+EOF
+}
+case "${1:-menu}" in
+  menu)
+    warn
+    echo
+    echo "Preinstalled (open-source): Remmina (RDP/VNC/SSH), FreeRDP, TigerVNC, GNOME Connections"
+    echo "Services OFF by default, no unattended access, no preset password."
+    echo "Commands: nova-remote-support open | install"
+    if [ -n "${DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+      c=$(zenity --list --title="Remote Support — Developed by ::Balram.Com.Np::" \
+        --width=560 --height=320 --column="Option" \
+        "Open Remmina (open-source, preinstalled)" \
+        "Install AnyDesk (proprietary, official)" \
+        "Install TeamViewer (proprietary, official)" \
+        "Scam safety guide (नेपाली/English)" 2>/dev/null) || exit 0
+      case "$c" in
+        *Remmina*) exec remmina ;;
+        *AnyDesk*) exec nova-remote-support install-anydesk ;;
+        *TeamViewer*) exec nova-remote-support install-teamviewer ;;
+        *safety*) zenity --info --width=560 --text="$(warn)" ;;
+      esac
+    fi ;;
+  open) exec remmina ;;
+  install)
+    warn; echo; echo "Choose: nova-remote-support install-anydesk | install-teamviewer" ;;
+  install-anydesk)
+    warn
+    printf "Install AnyDesk from official deb.anydesk.com repository? [y/N] "; read -r a
+    case "$a" in y|Y|yes) ;; *) echo Cancelled.; exit 0;; esac
+    sudo install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://keys.anydesk.com/repos/DEB-GPG-KEY | \
+      sudo gpg --dearmor -o /etc/apt/keyrings/anydesk.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/anydesk.gpg] http://deb.anydesk.com/ all main" | \
+      sudo tee /etc/apt/sources.list.d/anydesk.list >/dev/null
+    sudo apt-get update && sudo apt-get install -y anydesk
+    echo "Installed. Disable autostart if you do not need it:"
+    echo "  sudo systemctl disable --now anydesk   (start manually when needed)"
+    echo "Keep unattended access OFF; enable 2FA in AnyDesk settings." ;;
+  install-teamviewer)
+    warn
+    printf "Install TeamViewer from official download.teamviewer.com? [y/N] "; read -r a
+    case "$a" in y|Y|yes) ;; *) echo Cancelled.; exit 0;; esac
+    tmp=$(mktemp -d)
+    curl -fSL -o "$tmp/teamviewer.deb" \
+      https://download.teamviewer.com/download/linux/teamviewer_amd64.deb
+    sudo apt-get install -y "$tmp/teamviewer.deb"
+    rm -rf "$tmp"
+    echo "Installed. Disable autostart if you do not need it:"
+    echo "  sudo systemctl disable --now teamviewerd"
+    echo "Keep unattended access OFF; enable 2FA in TeamViewer settings." ;;
+  *) echo "Usage: nova-remote-support [menu|open|install|install-anydesk|install-teamviewer]" ;;
+esac

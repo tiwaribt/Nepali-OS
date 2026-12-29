@@ -1,0 +1,183 @@
+#!/bin/bash
+# NovaOS Driver Center
+# Windows .inf/.sys and macOS .kext drivers CANNOT be installed on the Linux kernel.
+# NovaOS uses native Linux kernel drivers + (optional) firmware from Debian only.
+set -u
+CATALOG=/usr/share/doc/novaos/DRIVERS.txt
+
+detect() {
+  echo "=== NovaOS hardware detection ==="
+  echo "-- PCI devices and kernel driver in use (lspci -nnk) --"
+  lspci -nnk 2>/dev/null || echo "pciutils not available"
+  echo; echo "-- USB devices (lsusb) --"
+  lsusb 2>/dev/null || echo "usbutils not available"
+  echo; echo "-- Missing firmware hints (recent kernel log, may need sudo) --"
+  (dmesg 2>/dev/null || sudo dmesg 2>/dev/null) | grep -iE 'firmware.*(fail|missing|not found)|Direct firmware load.*failed' | tail -20 || echo "(none found or log not accessible)"
+  echo; echo "-- Graphics --"
+  command -v glxinfo >/dev/null && glxinfo -B 2>/dev/null | head -8 || echo "mesa-utils/glxinfo not available"
+  echo; echo "Recommended packages for common hardware: nova-driver-center --catalog"
+}
+
+inspect_driver() {
+  f="$1"
+  echo "Inspecting driver package: $f"
+  echo "Windows (.inf/.sys) and Mac (.kext/DriverKit) drivers cannot be installed directly on NovaOS/Linux."
+  echo "They are written for a different kernel. NovaOS needs the native Linux driver for your hardware."
+  if [ -f "$f" ]; then
+    echo; echo "Hardware IDs found in the file (use these to find the Linux driver):"
+    grep -aoiE 'VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}|VID_[0-9A-F]{4}&PID_[0-9A-F]{4}|PCI\\VEN_[0-9A-F]{4}|USB\\VID_[0-9A-F]{4}' "$f" 2>/dev/null | sort -u | head -30
+    grep -aoiE '%[^%]+%|Provider|CatalogFile' "$f" 2>/dev/null | head -10
+  fi
+  echo; echo "Next steps:"
+  echo "1. Run: nova-driver-center --list   (see your hardware and current Linux driver)"
+  echo "2. Run: nova-driver-center --catalog (matching Debian driver/firmware package)"
+  echo "3. Printer .ppd files are the exception: they can often be used in CUPS (Print Settings)."
+  echo "ndiswrapper (old Windows Wi-Fi drivers on Linux) is legacy/insecure and is NOT recommended or preinstalled."
+}
+
+install_optional() {
+  # Optional proprietary firmware/drivers from official Debian repos only, with warning.
+  pkgs="$*"
+  echo "OPTIONAL PROPRIETARY SOFTWARE WARNING"
+  echo "Packages: $pkgs"
+  echo "These are proprietary firmware/drivers from Debian's non-free-firmware/non-free sections."
+  echo "They are NOT open-source. Install only if your hardware does not work without them."
+  printf 'Continue? [y/N] '; read -r a; [ "$a" = "y" ] || [ "$a" = "Y" ] || { echo "Cancelled."; exit 0; }
+  # Enable non-free sections in the existing Debian sources (official repos only)
+  if [ -f /etc/apt/sources.list.d/debian.sources ]; then
+    sudo sed -i 's/^Components:.*/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources
+  fi
+  sudo apt update && sudo apt install -y $pkgs
+}
+
+install_offline_pack() {
+  pack=""
+  for d in /run/live/medium/driver-pack /media/*/driver-pack ./driver-pack; do
+    [ -d "$d" ] && pack="$d" && break
+  done
+  if [ -z "$pack" ]; then
+    echo "Offline Driver Pack not found (looked in /run/live/medium/driver-pack)."
+    echo "Use online install instead: nova-driver-center --install-optional PACKAGE"
+    exit 1
+  fi
+  echo "OPTIONAL PROPRIETARY FIRMWARE - NOT OPEN-SOURCE"
+  echo "Pack: $pack ($(ls "$pack"/*.deb 2>/dev/null | wc -l) packages)"
+  echo "Install only if your hardware does not work without proprietary firmware."
+  printf 'Continue? [y/N] '; read -r a; [ "$a" = "y" ] || [ "$a" = "Y" ] || { echo Cancelled.; exit 0; }
+  if [ -f "$pack/SHA256SUMS.txt" ]; then
+    (cd "$pack" && sha256sum -c SHA256SUMS.txt) || { echo "Checksum verification FAILED. Not installing."; exit 1; }
+  fi
+  sudo apt install -y "$pack"/*.deb
+  echo "Done. Reboot to load new firmware/microcode."
+}
+
+update_all_drivers() {
+  echo "Current kernel: $(uname -r)"
+  command -v glxinfo >/dev/null && glxinfo -B 2>/dev/null | grep -iE 'OpenGL version|Mesa' | head -3
+  echo "Updating driver-related packages from official Debian repos..."
+  sudo apt update
+  sudo apt install -y --only-upgrade linux-image-amd64 firmware-linux-free \
+    libgl1-mesa-dri mesa-vulkan-drivers mesa-va-drivers intel-media-va-driver \
+    fwupd bluez network-manager cups sane-airscan 2>/dev/null || true
+  echo "Checking firmware updates (LVFS)..."
+  fwupdmgr refresh --force 2>/dev/null; fwupdmgr get-updates || true
+  printf 'Install available firmware updates? [y/N] '; read -r a
+  [ "$a" = "y" ] || [ "$a" = "Y" ] && fwupdmgr update || echo "Firmware update skipped."
+  echo "After reboot, kernel will be: $(ls /boot/vmlinuz-* 2>/dev/null | tail -1)"
+}
+
+laptop_check() {
+  echo "=== NovaOS modern laptop check ==="
+  echo "CPU: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"
+  echo "Kernel: $(uname -r)   (backports kernel = newest laptop support; stable fallback in boot menu)"
+  echo "-- GPU --"; lspci -nn 2>/dev/null | grep -iE 'vga|3d|display' || echo "unknown"
+  command -v glxinfo >/dev/null && glxinfo -B 2>/dev/null | grep -iE 'renderer|OpenGL version' | head -3
+  echo "-- Wi-Fi / Bluetooth --"; lspci -nnk 2>/dev/null | grep -iA2 -E 'network|wireless' | head -12
+  lsusb 2>/dev/null | grep -iE 'bluetooth|wireless' || true
+  echo "-- Webcam --"; ls /dev/video* 2>/dev/null || echo "no /dev/video* (MIPI/IPU cameras may need libcamera: cam --list)"
+  command -v cam >/dev/null && cam --list 2>/dev/null | head -5
+  echo "-- Fingerprint --"; lsusb 2>/dev/null | grep -iE 'fingerprint|synaptics|goodix|elan' || echo "none detected / internal sensor (check: fprintd-enroll)"
+  echo "-- Power --"; cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1 | sed 's/^/Battery %: /' || echo "no battery (desktop/VM)"
+  command -v powerprofilesctl >/dev/null && powerprofilesctl get 2>/dev/null | sed 's/^/Power profile: /'
+  echo "-- Suspend --"; cat /sys/power/mem_sleep 2>/dev/null || echo unknown
+  echo "-- Virtualization --"; systemd-detect-virt 2>/dev/null || echo none
+  echo
+  echo "GREEN = driver loaded above. YELLOW = device seen, firmware may be missing"
+  echo "(try Offline Driver Pack). RED = device not seen at all (very new hardware,"
+  echo "fingerprint/IPU webcam limits - see DRIVERS.txt). amd64 only: no Apple"
+  echo "Silicon or Snapdragon ARM laptops in this ISO."
+}
+
+vbox_additions() {
+  cat <<'EOF2'
+VirtualBox Guest Additions on NovaOS
+====================================
+In-tree kernel modules vboxguest/vboxsf/vboxvideo are included (basic display,
+mouse, shared folders). Full Guest Additions (seamless mode, better resize):
+Option A (recommended): VirtualBox menu Devices > Insert Guest Additions CD
+  image, then run the Linux installer from the mounted CD.
+Option B: install Debian's virtualbox-guest-additions-iso (non-free section)
+  with: nova-driver-center --install-optional virtualbox-guest-additions-iso
+Shared folders: add your user to vboxsf group, then re-login:
+  sudo usermod -aG vboxsf $USER
+  (shared folders appear under /media/sf_NAME)
+VMware: open-vm-tools-desktop is preinstalled. QEMU: qemu-guest-agent +
+spice-vdagent preinstalled. Oracle Extension Pack is NOT bundled.
+EOF2
+}
+
+case "${1:-gui}" in
+  --help|-h)
+    cat <<'EOF'
+Usage: nova-driver-center [--list|--catalog|--check-firmware|--inspect FILE|--install-optional PKG...]
+  --list             detect hardware, drivers in use, missing firmware hints
+  --catalog          curated online driver list (Debian packages, official sources)
+  --check-firmware   check LVFS firmware updates via fwupd (asks before updating)
+  --inspect FILE     explain a Windows/Mac driver file and extract hardware IDs
+  --install-optional install proprietary firmware/driver from Debian (with warning)
+Windows/Mac drivers cannot be installed directly on Linux. See --catalog.
+EOF
+    ;;
+  --list) detect ;;
+  --catalog) cat "$CATALOG" ;;
+  --check-firmware)
+    echo "Checking firmware updates via fwupd/LVFS (only vendors who publish to LVFS are covered)..."
+    fwupdmgr refresh --force 2>/dev/null; fwupdmgr get-updates || true
+    printf 'Install available firmware updates now? [y/N] '; read -r a
+    [ "$a" = "y" ] || [ "$a" = "Y" ] && fwupdmgr update || echo "No firmware update started."
+    ;;
+  --inspect) inspect_driver "${2:-}" ;;
+  --install-optional) shift; install_optional "$@" ;;
+  --install-offline-pack) install_offline_pack ;;
+  --update-all-drivers) update_all_drivers ;;
+  --laptop-check) laptop_check ;;
+  --vbox-additions) vbox_additions ;;
+  gui|*)
+    if command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+      choice=$(zenity --list --title="NovaOS Driver Center" --width=640 --height=420 \
+        --column="Action" --column="Description" \
+        "Detect hardware" "Show devices, Linux drivers in use, missing firmware" \
+        "Driver catalog" "Online driver list: hardware -> Debian package" \
+        "Firmware updates" "Check LVFS updates with fwupd" \
+        "Printers & scanners" "Open print settings (CUPS)" \
+        "Inspect Windows/Mac driver" "Why .inf/.sys/.kext cannot install + hardware IDs" \
+        "Update all drivers" "Kernel/Mesa/firmware packages + LVFS firmware" \
+        "Offline Driver Pack" "Optional proprietary firmware from this USB (not open-source)" \
+        2>/dev/null) || exit 0
+      case "$choice" in
+        "Detect hardware") detect > /tmp/nova-drivers.txt; zenity --text-info --title="Detected Hardware" --width=820 --height=560 --filename=/tmp/nova-drivers.txt ;;
+        "Driver catalog") zenity --text-info --title="Driver Catalog" --width=820 --height=560 --filename="$CATALOG" ;;
+        "Firmware updates") qterminal -e nova-driver-center --check-firmware ;;
+        "Printers & scanners") system-config-printer 2>/dev/null || xdg-open http://localhost:631 ;;
+        "Update all drivers") qterminal -e nova-driver-center --update-all-drivers ;;
+        "Offline Driver Pack") qterminal -e nova-driver-center --install-offline-pack ;;
+        "Inspect Windows/Mac driver")
+          f=$(zenity --file-selection --title="Choose Windows/Mac driver file" 2>/dev/null) || exit 0
+          inspect_driver "$f" > /tmp/nova-driver-inspect.txt
+          zenity --text-info --title="Driver Inspection" --width=760 --height=520 --filename=/tmp/nova-driver-inspect.txt ;;
+      esac
+    else
+      detect; echo; cat "$CATALOG"
+    fi
+    ;;
+esac

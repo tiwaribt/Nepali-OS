@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Software Packs
+Comment=One-click CAD/GIS/Designer/Craft/Developer/Server packs - Developed by ::Balram.Com.Np::
+Exec=qterminal -e sh -c 'nova-pack list; read -p "Pack name: " p; nova-pack $p'
+Icon=nova-app-store
+Categories=System;Utility;

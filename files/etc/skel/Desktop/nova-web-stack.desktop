@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Web Stack (MAMP/XAMPP equivalent)
+Comment=Apache/Nginx/Caddy + PHP + MariaDB + Mail panel, off by default - Developed by ::Balram.Com.Np::
+Exec=nova-web-stack menu
+Icon=nova-business
+Categories=Development;Network;

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Installer (boot menu)
+Exec=nova-autoinstall-check
+Icon=nova-installer-app
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#c8102e"/><stop offset="1" stop-color="#003893"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<text x="50%" y="38%" font-family="sans-serif" font-size="85" font-weight="bold" fill="white" text-anchor="middle">शीर्षक यहाँ लेख्नुहोस्</text>
+<text x="50%" y="52%" font-family="sans-serif" font-size="42" fill="white" text-anchor="middle">Facebook / Social Media</text>
+<text x="50%" y="92%" font-family="sans-serif" font-size="26" fill="white" text-anchor="middle">Developed by ::Balram.Com.Np::</text>
+</svg>

@@ -1,0 +1,97 @@
+#!/bin/bash
+# Nova Web Stack - MAMP/XAMPP-equivalent for NovaOS (original panel).
+# Developed by ::Balram.Com.Np:: - An OS for all Nepali.
+# Apache/Nginx/Caddy/lighttpd + PHP-FPM + MariaDB/PostgreSQL/Redis +
+# Postfix/Dovecot mail. ALL services OFF by default, localhost first.
+# Firewall stays deny-incoming; LAN/public exposure is your explicit choice.
+set -u
+SITES="$HOME/Sites"; mkdir -p "$SITES"
+svc() { # svc start|stop|status SERVICE...
+  local action="$1"; shift
+  for s in "$@"; do
+    case "$action" in
+      start) sudo systemctl start "$s" && echo "started $s" ;;
+      stop) sudo systemctl stop "$s" && echo "stopped $s" ;;
+      status) printf "%-18s %s\n" "$s" "$(systemctl is-active "$s" 2>/dev/null)" ;;
+    esac
+  done
+}
+case "${1:-menu}" in
+  status) svc status apache2 nginx caddy lighttpd php8.4-fpm mariadb postgresql redis-server postfix dovecot ;;
+  start) svc start apache2 mariadb php8.4-fpm; echo "Sites folder: $SITES  |  http://localhost/  |  Adminer: http://localhost/adminer" ;;
+  stop) svc stop apache2 nginx caddy lighttpd php8.4-fpm mariadb postgresql redis-server postfix dovecot ;;
+  nginx) svc start nginx php8.4-fpm mariadb ;;
+  caddy) svc start caddy php8.4-fpm mariadb ;;
+  db) svc start mariadb postgresql redis-server ;;
+  mail)
+    cat <<'EOF'
+Nova Mail Server (Postfix SMTP + Dovecot IMAP/POP3/Sieve + Rspamd +
+OpenDKIM + Roundcube webmail) — OFF by default, localhost/dev first.
+  nova-web-stack mail-start   start postfix+dovecot (local testing)
+  nova-web-stack mail-stop    stop mail services
+  nova-web-stack mail-dns DOMAIN   print MX/SPF/DKIM/DMARC record templates
+⚠ Public mail needs: your domain, static IP, PTR/rDNS, open ports
+  (ISP may block 25), TLS certificates, spam/abuse responsibility.
+  No open relay. No default weak passwords. Firewall deny-incoming
+  stays until YOU open ports. See /usr/share/doc/novaos/MAIL-SERVER.txt
+EOF
+    ;;
+  mail-start) svc start postfix dovecot; echo "Local mail test: send to $USER@localhost with Thunderbird or: echo test | mail $USER@localhost" ;;
+  mail-stop) svc stop postfix dovecot ;;
+  mail-dns)
+    d="${2:-example.com.np}"
+    cat <<EOF
+DNS records for $d (templates - fill your server IP/hostname):
+MX:     $d.              IN MX 10 mail.$d.
+A:      mail.$d.         IN A  <your-static-IP>
+SPF:    $d.              IN TXT "v=spf1 mx -all"
+DKIM:   default._domainkey.$d. IN TXT "v=DKIM1; k=rsa; p=<public-key-from-opendkim-genkey>"
+DMARC:  _dmarc.$d.       IN TXT "v=DMARC1; p=quarantine; rua=mailto:postmaster@$d"
+PTR:    ask your ISP to set reverse DNS of your IP to mail.$d
+EOF
+    ;;
+  new-site)
+    name="${2:?site name required, e.g. mysite}"
+    mkdir -p "$SITES/$name"
+    cat > "$SITES/$name/index.html" <<EOF
+<!DOCTYPE html><html lang="ne"><head><meta charset="utf-8">
+<title>$name — NovaOS</title></head><body>
+<h1>$name</h1><p>नमस्ते! Your local site works. Edit ~/Sites/$name/index.html</p>
+<p><small>Nova Web Stack — Developed by ::Balram.Com.Np::</small></p>
+</body></html>
+EOF
+    echo "Created $SITES/$name"
+    echo "Local domain: add '127.0.0.1 $name.test' to /etc/hosts (sudo),"
+    echo "then point Apache/Nginx vhost document root to $SITES/$name."
+    echo "Local HTTPS: mkcert $name.test  (mkcert preinstalled)" ;;
+  import-xampp)
+    echo "Import XAMPP/MAMP project: copy htdocs folder into $SITES/,"
+    echo "export MySQL dump (.sql) from phpMyAdmin, then:"
+    echo "  nova-web-stack start"
+    echo "  mysql -u root -p -e 'CREATE DATABASE mysite;'"
+    echo "  mysql -u root -p mysite < dump.sql"
+    echo "Update wp-config.php/.env DB host=localhost, user/password you set." ;;
+  menu|*)
+    if [ -n "${DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+      c=$(zenity --list --title="Nova Web Stack — Developed by ::Balram.Com.Np::" \
+        --width=600 --height=420 --column="Action" \
+        "Status (all services)" "Start Apache + PHP + MariaDB" \
+        "Start Nginx + PHP + MariaDB" "Start Caddy + PHP + MariaDB" \
+        "Start databases (MariaDB/PostgreSQL/Redis)" \
+        "Mail server panel" "Stop everything" "Open ~/Sites folder" 2>/dev/null) || exit 0
+      case "$c" in
+        Status*) qterminal -e sh -c 'nova-web-stack status; read -p "Press Enter"' ;;
+        *Apache*) qterminal -e sh -c 'nova-web-stack start; read -p "Press Enter"' ;;
+        *Nginx*) qterminal -e sh -c 'nova-web-stack nginx; read -p "Press Enter"' ;;
+        *Caddy*) qterminal -e sh -c 'nova-web-stack caddy; read -p "Press Enter"' ;;
+        *databases*) qterminal -e sh -c 'nova-web-stack db; read -p "Press Enter"' ;;
+        *Mail*) qterminal -e sh -c 'nova-web-stack mail; read -p "Press Enter"' ;;
+        *Stop*) qterminal -e sh -c 'nova-web-stack stop; read -p "Press Enter"' ;;
+        *Sites*) exec pcmanfm-qt "$SITES" ;;
+      esac
+    else
+      echo "Nova Web Stack — Developed by ::Balram.Com.Np::"
+      echo "Usage: nova-web-stack [status|start|nginx|caddy|db|mail|mail-start|mail-stop|mail-dns DOMAIN|new-site NAME|import-xampp|stop]"
+      nova-web-stack status
+    fi ;;
+esac

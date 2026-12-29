@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Driver Center
+Comment=Detect hardware, driver catalog, firmware updates
+Exec=nova-driver-center
+Icon=nova-driver
+Categories=Settings;System;HardwareSettings;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Templates (Word/Excel/PowerPoint/Images)
+Comment=Original Nepali+English template library - Developed by ::Balram.Com.Np::
+Exec=nova-templates menu
+Icon=nova-designer
+Categories=Office;Graphics;

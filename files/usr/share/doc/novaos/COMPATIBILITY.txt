@@ -1,0 +1,62 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+NovaOS 2027 Prototype - Compatibility Center
+=============================================
+Honest summary: NO operating system can run ALL Windows, Mac and Android apps
+on the lowest RAM/disk. Anyone promising that is not telling the truth.
+NovaOS gives you the closest legal, open-source combination:
+
+WINDOWS APPS - many, not all  [Wine + winetricks + DXVK/VKD3D]
+  Run: double-click .exe/.msi, or:  wine program.exe
+  Works: many Win32 programs and games, .NET Framework apps (Mono/winetricks),
+         DirectX 9/10/11 games via DXVK (Vulkan), some DirectX 12 via VKD3D.
+  Does NOT work: Microsoft Store / UWP / WinRT / Windows App SDK / MSIX apps,
+         kernel drivers, kernel anti-cheat games, some Microsoft 365/Adobe apps.
+  For Store/UWP: open Virt-Manager and install YOUR OWN licensed Windows in a
+  virtual machine (QEMU/KVM + OVMF + swtpm are included; Windows is NOT included
+  and needs its own license). Sensible total: 16 GB RAM, 64 GB+ disk just for
+  the Windows VM. This is optional and off in low-RAM mode. Or dual-boot Windows.
+  Wine Mono/Gecko: Wine may offer to download Mono/Gecko on first run of a .NET/
+  HTML app. Mono runtime is also preinstalled natively. Java and Python 3 included.
+
+ANDROID APPS - many, not all  [Waydroid + labwc Wayland session]
+  1. Log out, choose the "labwc" (Wayland) session at login, log in.
+  2. First time:  sudo waydroid init   (downloads Android image; no Google apps)
+  3. Install:     waydroid app install app.apk   (or double-click the .apk)
+  Works: many APKs in separate windows, keyboard/mouse.
+  May fail: banking/Play Integrity, DRM streaming, ARM-only APKs on x86 PCs,
+            apps needing phone sensors/NFC/telephony.
+
+MAC APPS - experimental, few  [documented only in v0.1]
+  Darling is NOT preinstalled: it is not in Debian stable, nightly builds target
+  newer Ubuntu libraries, Cocoa/GUI support is experimental and most Mac GUI
+  apps do not work. .dmg/.pkg files therefore open guidance, not a fake install.
+  Full Mac support (Mac App Store, Metal, Final Cut, Logic, Xcode GUI) requires
+  a real Mac or licensed macOS on Apple hardware. Use web versions or Linux
+  alternatives from the App Store where possible. Advanced users may add
+  Darling later from its official source as an optional module for command-line
+  Mac tools (Foundation/CoreFoundation basics; AppKit GUI is incomplete).
+
+LINUX APPS - full  [Debian + Flatpak]
+  App Store (Discover) installs verified Debian packages and sandboxed Flatpaks.
+  .deb, .AppImage and .flatpakref files are routed by the Universal Installer.
+  Only install apps from sources you trust; the installer always asks first.
+
+DRIVERS - native Linux only  [Driver Center]
+  Windows .inf/.sys and Mac .kext drivers cannot install on the Linux kernel.
+  Open Driver Center to detect hardware and find the native Debian package.
+  See DRIVERS.txt. Proprietary firmware is optional, clearly warned, Debian-only.
+
+BUILT-IN APPS (open-source equivalents, honestly named)
+  Office = LibreOffice Writer/Calc/Impress/Draw (opens .docx/.xlsx/.pptx)
+  Acrobat/PDF = Okular (read/annotate/forms) + PDF Arranger + Xournal++ (sign)
+  Media = VLC + mpv + FFmpeg.  Archive = Ark + 7-Zip.  Browser = Firefox ESR.
+  Mail = Thunderbird. Graphics = GIMP. Passwords = KeePassXC. And more.
+  No proprietary Microsoft Office or Adobe Acrobat is included (license-free).
+
+SYSTEM REQUIREMENTS (estimates until tested on your hardware)
+  Live/try mode: 2 GB RAM minimum, 4 GB recommended, USB 8 GB+.
+  Installed: 25 GB disk minimum recommended (apps + updates + Android image).
+  Windows VM mode: 16 GB RAM and 64 GB+ extra disk recommended.
+  Waydroid/Android and Wine games need more RAM than the bare desktop.

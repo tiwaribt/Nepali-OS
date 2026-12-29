@@ -1,0 +1,9 @@
+#!/bin/bash
+# Launch Calamares installer (live session). Warns clearly before anything is erased.
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-installer  (graphical installer)"; exit 0; fi
+if [ ! -d /run/live/medium ] && ! grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
+  msg="NovaOS already appears to be installed (not running from the live USB/DVD). The installer only runs in live mode."
+  command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && zenity --info --title="Install NovaOS" --width=480 --text="$msg" 2>/dev/null || echo "$msg"
+  exit 0
+fi
+exec sudo -E calamares

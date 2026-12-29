@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Compositor (rounded corners)
+Comment=picom on X11 only; labwc handles corners natively on Wayland
+Exec=sh -c '[ "$XDG_SESSION_TYPE" = "wayland" ] || exec picom --config ~/.config/picom/picom.conf'
+Icon=nova-logo
+X-GNOME-Autostart-enabled=true

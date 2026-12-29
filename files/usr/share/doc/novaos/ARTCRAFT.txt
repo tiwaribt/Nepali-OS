@@ -1,0 +1,40 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+ArtCraft Crafting Apps (https://getartcraft.com) - catalog
+==========================================================
+Open-source (Apache-2.0) Rust apps by the ArtCraft team (storytold on
+GitHub), macOS/Windows/Linux, no subscription for Crafting Apps.
+Many are Early alpha / In development. ArtCraft name/logo are trademarks
+of their owners; inclusion in this catalog is not endorsement.
+
+STATUS IN THIS ISO: binaries are NOT bundled. A security execution-risk
+check flagged the downloaded ArtCraft package during the build, so
+bundling waits for explicit user approval. Use the official site /
+ArtCraft Launcher from getartcraft.com, or approve bundling for the
+next ISO. Total Linux x86_64 .deb size for all 20 packages: ~2.6 GB.
+
+Verified official releases (2026-12-29, github.com/storytold/<repo>,
+SHA256SUMS.txt published with each release):
+  PhotoCraft      v0.25.0    image editor
+  VectorCraft     v0.27.0-nightly  vector illustration
+  FilmCraft       v0.21.1-nightly  video editor
+  LightCraft      v0.24.0-nightly  photo library / raw developer
+  PdfCraft        v0.23.2-nightly  PDF workbench
+  EffectCraft     v0.27.0-nightly  motion graphics / VFX
+  AniCraft        v0.3.0-nightly   2D animation
+  DesignCraft     v0.23.0-nightly  page layout / publishing
+  FigCraft        v0.21.0-nightly  interface design
+  TextureCraft    v0.7.4-nightly   3D texture painting
+  MaterialCraft   v0.5.0-nightly   procedural materials
+  SoundCraft      v0.21.0-nightly  audio workstation
+  WordCraft       v0.22.0-nightly  word processing
+  DeckCraft       v0.21.0-nightly  presentations
+  CADCraft        v0.22.1-nightly  CAD / drafting
+  StencilCraft    v0.1.1-nightly   stencil / cut preparation
+  GridCraft       v0.20.0-nightly  spreadsheets
+  Craft Anything  v0.7.0-nightly   software exploration/creation
+  ArtCraft Launcher v0.21.3        installs/updates all Crafting Apps
+  ArtCraft Studio v0.41.1         AI image/video client (hosted generation:
+                                   account/credits or own API key needed;
+                                   no account/keys bundled with NovaOS)

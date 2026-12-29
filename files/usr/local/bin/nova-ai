@@ -1,0 +1,123 @@
+#!/bin/bash
+# Nova AI (Local) - AI-native layer prototype. Local-first, privacy-first.
+# Works without any model for system actions; chat needs a local model runtime.
+# No telemetry, no cloud by default, learning OFF by default, confirmation
+# before any system-changing action. Audit log: ~/.local/share/nova-ai/audit.log
+set -u
+DIR="$HOME/.local/share/nova-ai"; CFG="$HOME/.config/nova-ai"
+mkdir -p "$DIR" "$CFG"
+PROFILE="$DIR/profile.json"
+[ -f "$PROFILE" ] || cat > "$PROFILE" <<'JSON'
+{"learning":{"apps":false,"files":false,"browser":false,"settings":false,"media":false,"calendar":false},
+ "private_mode":false,"auto_delete_days":90,"excluded_apps":[],"excluded_folders":[],
+ "frequent_apps":{},"recent_files":[],"language":"en/ne","recommendations_feedback":{}}
+JSON
+audit(){ echo "$(date -Is) $*" >> "$DIR/audit.log"; }
+ram_gb(){ awk '/MemTotal/{printf "%d", $2/1048576}' /proc/meminfo; }
+runtime_status(){
+  if command -v ollama >/dev/null 2>&1; then echo "ollama installed"
+  elif command -v llama-cli >/dev/null 2>&1; then echo "llama.cpp installed"
+  else echo "no local AI runtime installed yet (optional)"; fi
+}
+case "${1:-menu}" in
+  --help|-h) cat <<'HELP'
+Usage: nova-ai [menu|chat|intent|explain CMD...|models|privacy|recommend|status]
+  menu       AI panel (Super+A)
+  intent     Intent Bar (Super+Space): open apps, find files, ask
+  explain    explain a command/error in plain English/Nepali-friendly text
+  models     model manager guidance by RAM (no model bundled in ISO)
+  privacy    learning on/off per category, pause, delete/export profile
+  recommend  local recommendations with reasons (learning opt-in)
+  status     runtime, RAM, privacy state
+Local-first: no cloud unless YOU add your own API key and enable it per task.
+Learning is OFF by default. Never learns passwords/keystrokes/clipboard.
+HELP
+    ;;
+  status)
+    echo "Nova AI status"; echo "RAM: $(ram_gb) GB"; echo "Runtime: $(runtime_status)"
+    echo "Profile: $PROFILE"; cat "$PROFILE"
+    echo "Cloud: disabled (no API key configured by NovaOS)"
+    ;;
+  models)
+    r=$(ram_gb)
+    cat <<EOF2
+Nova AI Model Manager (models are NOT bundled - you choose + download)
+Your RAM: ${r} GB
+  4-8 GB RAM   -> small 1-4B model, Q4 (fast, basic chat/translate/summarize)
+  16 GB RAM    -> 7-8B model, Q4 (better Nepali/English, document Q&A)
+  32 GB+ / GPU -> larger models possible, check VRAM + license first
+Runtime options (optional, not preinstalled to keep ISO light):
+  Ollama (official installer, verify checksum) or llama.cpp (build/package).
+  After installing a runtime, models download from its official library;
+  size/RAM/license are shown by the runtime before download.
+API binds to 127.0.0.1 only by default. AI output can be wrong - verify.
+EOF2
+    ;;
+  privacy)
+    echo "Nova AI Privacy & Learning"
+    echo "Learning is OFF by default, per category. Edit: $PROFILE"
+    echo "Pause: set private_mode true. Delete memory: rm $PROFILE"
+    echo "Export: cp $PROFILE ~/nova-ai-profile.json"
+    echo "Never learned: passwords, keystrokes, clipboard, private browsing,"
+    echo "continuous mic/camera, other users' data. No cloud upload, no ads."
+    cat "$PROFILE"
+    ;;
+  recommend)
+    echo "For you (local rules prototype; learning opt-in for personalization):"
+    echo "- Update check: Driver Center > Update all drivers  [Why: security]"
+    echo "- Backup reminder: Timeshift is preinstalled  [Why: protect files]"
+    echo "- PDF tools: Nova PDF Studio  [Why: built-in office suite]"
+    echo "Dismiss/feedback is stored only in your local profile."
+    audit "recommendations shown"
+    ;;
+  explain)
+    shift; echo "Command: $*"
+    echo "Plain explanation: this runs '$1' with arguments: ${*:2}"
+    echo "Nova AI will never run commands for you without showing the plan"
+    echo "and asking confirmation. For full AI explanation, install a local"
+    echo "model (nova-ai models). Check manual: man $1"
+    audit "explain requested: $*"
+    ;;
+  chat)
+    if command -v ollama >/dev/null 2>&1; then exec ollama run "${NOVA_AI_MODEL:-llama3.2:3b}"
+    else
+      msg="No local AI model installed yet. NovaOS works fully without AI.\nRun 'nova-ai models' for size/RAM/license guidance, install Ollama or llama.cpp from official sources, then download a small model. Everything stays on this PC (127.0.0.1 only)."
+      command -v zenity >/dev/null && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && zenity --info --title="Nova AI (Local)" --width=560 --text="$msg" 2>/dev/null || echo "$msg"
+    fi
+    ;;
+  intent)
+    q=$(printf '' | rofi -dmenu -p "Nova AI Intent - type: open writer / files / settings / ask..." -theme-str 'window {width: 55%; border-radius: 18px;}')
+    [ -z "$q" ] && exit 0
+    audit "intent: $q"
+    case "$(echo "$q" | tr '[:upper:]' '[:lower:]')" in
+      *writer*|*document*) exec libreoffice --writer ;;
+      *calc*|*sheet*|*excel*) exec libreoffice --calc ;;
+      *impress*|*slide*|*powerpoint*) exec libreoffice --impress ;;
+      *file*) exec pcmanfm-qt ;;
+      *browser*|*firefox*|*internet*) exec firefox-esr ;;
+      *chromium*|*chrome*) exec chromium ;;
+      *setting*) exec lxqt-config ;;
+      *driver*) exec nova-driver-center ;;
+      *security*) exec nova-security-center ;;
+      *terminal*) exec qterminal ;;
+      *pdf*) exec nova-pdf-studio ;;
+      *office*) exec nova-office-installer ;;
+      *) exec nova-ai chat ;;
+    esac
+    ;;
+  menu|*)
+    choice=$(printf '%s\n' "💬 Local Chat" "✨ Intent Bar" "🧠 Models & Runtime" \
+      "🔒 Privacy & Learning (off by default)" "⭐ Recommendations For You" \
+      "📊 AI Status" "❓ Explain a Command" \
+      | rofi -dmenu -i -p "Nova AI (Local, private)" -theme-str 'window {width: 44%; border-radius: 18px;}')
+    case "$choice" in
+      *Chat*) exec nova-ai chat ;;
+      *Intent*) exec nova-ai intent ;;
+      *Models*) qterminal -e sh -c 'nova-ai models; read -p "Press Enter"' ;;
+      *Privacy*) qterminal -e sh -c 'nova-ai privacy; read -p "Press Enter"' ;;
+      *Recommendations*) qterminal -e sh -c 'nova-ai recommend; read -p "Press Enter"' ;;
+      *Status*) qterminal -e sh -c 'nova-ai status; read -p "Press Enter"' ;;
+      *Explain*) qterminal -e sh -c 'echo "Usage: nova-ai explain COMMAND"; exec bash' ;;
+    esac
+    ;;
+esac

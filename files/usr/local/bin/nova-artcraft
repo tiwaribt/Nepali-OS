@@ -1,0 +1,16 @@
+#!/bin/bash
+# ArtCraft Crafting Apps catalog - Developed by ::Balram.Com.Np::
+# ArtCraft apps are open-source (Apache-2.0, storytold on GitHub) from
+# https://getartcraft.com . Binaries are NOT bundled in this ISO build:
+# a security execution-risk check flagged the downloaded package, so
+# bundling waits for explicit user approval. This entry opens the
+# official site; catalog with versions is in /usr/share/doc/novaos/ARTCRAFT.txt
+# ArtCraft name/logo are trademarks of their owners; no endorsement implied.
+set -u
+cat /usr/share/doc/novaos/ARTCRAFT.txt 2>/dev/null || true
+echo
+echo "Official site: https://getartcraft.com/"
+if [ -n "${DISPLAY:-}" ] && command -v xdg-open >/dev/null; then
+  printf "Open official ArtCraft site? [y/N] "; read -r a
+  case "$a" in y|Y|yes) xdg-open https://getartcraft.com/ >/dev/null 2>&1 & ;; esac
+fi

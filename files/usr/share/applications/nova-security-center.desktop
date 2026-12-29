@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Security Center
+Comment=Firewall, AppArmor, updates and encryption status
+Exec=nova-security-center
+Icon=nova-security
+Categories=Settings;System;Security;

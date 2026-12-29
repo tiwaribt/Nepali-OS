@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Dock
+Exec=sh -c '[ "$XDG_SESSION_TYPE" = "wayland" ] || exec plank'
+Icon=nova-logo
+X-GNOME-Autostart-enabled=true

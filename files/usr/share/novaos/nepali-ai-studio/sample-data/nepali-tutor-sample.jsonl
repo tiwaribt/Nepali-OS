@@ -1,0 +1,12 @@
+{"instruction": "नेपालको राजधानी कुन हो?", "input": "", "output": "नेपालको राजधानी काठमाडौं हो।"}
+{"instruction": "What is the capital of Nepal?", "input": "", "output": "The capital of Nepal is Kathmandu (काठमाडौं)."}
+{"instruction": "पानीको रासायनिक सूत्र के हो?", "input": "", "output": "पानीको रासायनिक सूत्र H2O हो — दुई हाइड्रोजन र एक अक्सिजन परमाणु।"}
+{"instruction": "१२ + ८ कति हुन्छ? चरणसहित बुझाउनुहोस्।", "input": "", "output": "१२ + ८ = २० हुन्छ। १२ मा ८ जोड्दा २० पुग्छ।"}
+{"instruction": "Translate to Nepali: I am a student.", "input": "", "output": "म विद्यार्थी हुँ।"}
+{"instruction": "Roman Nepali ma jawaf dinuhos: Nepal ma kati pradesh chhan?", "input": "", "output": "Nepal ma 7 pradesh chhan."}
+{"instruction": "सगरमाथाको उचाइ कति छ?", "input": "", "output": "सगरमाथा (Mount Everest) को उचाइ ८,८४८.८६ मिटर छ।"}
+{"instruction": "लोक सेवा भनेको के हो?", "input": "", "output": "लोक सेवा आयोगले सरकारी सेवाका लागि प्रतिस्पर्धात्मक परीक्षामार्फत कर्मचारी छनोट गर्छ।"}
+{"instruction": "Explain photosynthesis in simple Nepali.", "input": "", "output": "प्रकाश संश्लेषणमा बिरुवाले घामको प्रकाश, पानी र कार्बन डाइअक्साइड प्रयोग गरेर खाना (ग्लुकोज) बनाउँछ र अक्सिजन छोड्छ।"}
+{"instruction": "नेपालीमा निबन्ध लेख्ने तीन चरण भन्नुहोस्।", "input": "", "output": "१) भूमिका, २) मुख्य विषयवस्तु, ३) निष्कर्ष।"}
+{"instruction": "GGUF भनेको के हो?", "input": "", "output": "GGUF llama.cpp ले प्रयोग गर्ने मोडेल फाइल ढाँचा हो; यसले AI मोडेल साधारण कम्प्युटरमा छिटो चलाउन मद्दत गर्छ।"}
+{"instruction": "AI तालिममा डाटा किन महत्त्वपूर्ण छ?", "input": "", "output": "राम्रो र सफा डाटाले मोडेललाई सही उत्तर सिकाउँछ; खराब डाटाले गलत उत्तर सिकाउँछ।"}

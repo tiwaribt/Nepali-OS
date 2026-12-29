@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Office Installer
+Comment=LibreOffice, ONLYOFFICE, Microsoft 365 Web, licensed Office in VM
+Exec=nova-office-installer
+Icon=libreoffice-writer
+Categories=Office;System;

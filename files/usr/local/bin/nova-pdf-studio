@@ -1,0 +1,17 @@
+#!/bin/bash
+# Nova PDF Studio: grouped open-source PDF tools (not Adobe Acrobat).
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-pdf-studio [file.pdf]"; exit 0; fi
+F="${1:-}"
+choice=$(printf '%s\n' "📖 Read / Annotate / Forms / Sign - Okular" \
+ "🧩 Merge / Split / Reorder / Rotate - PDF Arranger" \
+ "✍ Handwrite / Sign / Markup - Xournal++" \
+ "✏ Edit PDF text & objects - LibreOffice Draw" \
+ "🔎 Make scanned PDF searchable (OCR) - OCRmyPDF" \
+ | rofi -dmenu -i -p "Nova PDF Studio" -theme-str 'window {width: 44%; border-radius: 16px;}')
+case "$choice" in
+  *Okular*) exec okular "$F" ;;
+  *Arranger*) exec pdfarranger "$F" ;;
+  *Xournal*) exec xournalpp "$F" ;;
+  *Draw*) exec libreoffice --draw "$F" ;;
+  *OCR*) qterminal -e sh -c "echo 'Usage: ocrmypdf input.pdf output.pdf'; exec bash" ;;
+esac

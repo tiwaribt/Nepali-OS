@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=JupyterLab
+Comment=JupyterLab localhost notebook for students/AI - Developed by ::Balram.Com.Np::
+Exec=qterminal -e sh -c 'jupyter lab --ip=127.0.0.1 --notebook-dir=$HOME'
+Icon=nova-nepali-ai
+Categories=Development;Education;

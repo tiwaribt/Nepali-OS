@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Widgets
+Comment=Clock, calendar and system snapshot
+Exec=nova-widgets
+Icon=office-calendar
+Categories=Utility;

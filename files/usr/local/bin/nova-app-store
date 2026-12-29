@@ -1,0 +1,11 @@
+#!/bin/bash
+# NovaOS App Store: Discover (Debian + Flatpak). Flathub is added on first use by user choice.
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-app-store"; exit 0; fi
+if ! flatpak remotes 2>/dev/null | grep -q flathub; then
+  if command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+    zenity --question --title="NovaOS App Store" --width=520 \
+      --text="Add Flathub (the main Flatpak app repository) for many more sandboxed apps?\n\nThis is optional. Debian packages work without it." 2>/dev/null \
+      && flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  fi
+fi
+exec plasma-discover

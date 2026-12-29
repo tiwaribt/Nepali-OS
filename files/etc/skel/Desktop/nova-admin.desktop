@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Admin Control Panel
+Comment=Apps, users, reset, rollback, printers - Developed by ::Balram.Com.Np::
+Exec=nova-admin
+Icon=nova-settings
+Categories=System;Settings;

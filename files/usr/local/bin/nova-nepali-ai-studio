@@ -1,0 +1,109 @@
+#!/bin/bash
+# नेपाली AI प्रशिक्षण - Nepali AI Studio for students.
+# Developed by ::Balram.Com.Np:: - An OS for all Nepali / सबै नेपालीका लागि OS
+# Train/fine-tune Nepali AI and compile one-click to GGUF. Everything is
+# preconfigured; heavy downloads (base model, PyTorch, llama.cpp build)
+# happen only when YOU click setup/download, with size/license warnings.
+set -u
+STUDIO=/usr/share/novaos/nepali-ai-studio
+HOME_AI="$HOME/NepaliAI"
+mkdir -p "$HOME_AI/projects" "$HOME_AI/models" "$HOME_AI/datasets"
+VENV="$HOME/.local/share/nova-nepali-ai/venv"
+PY="$VENV/bin/python"; [ -x "$PY" ] || PY=python3
+
+usage() {
+  cat <<'EOF'
+नेपाली AI Studio / Nepali AI Studio - Developed by ::Balram.Com.Np::
+Usage: nova-nepali-ai-studio [command] [args]
+  menu                  Open student menu (GUI if available)
+  doctor                Detect RAM/CPU/GPU/disk + recommended preset
+  setup [--cuda]        One-click install training stack (downloads, asks first)
+  install-llama [--cuda] Build official llama.cpp GGUF tools (asks first)
+  new PROJECT TEMPLATE  Create project (tutor|school|loksewa|chat|docqa|custom)
+  prepare PROJECT FILE...  Import+clean dataset -> train/val JSONL
+  train PROJECT         Fine-tune LoRA/QLoRA (preconfigured config)
+  gguf PROJECT [Q4_K_M|Q5_K_M|Q8_0|F16]
+                        One-click: merge LoRA -> convert GGUF -> quantize
+                        -> validate -> SHA256 -> model card + Ollama Modelfile
+  test PROJECT          Test chat with your GGUF (llama-cli if installed)
+  lessons               Open built-in Nepali/English lessons
+  catalog               Show base-model catalog (size/RAM/license)
+Honest note: training a BIG model from scratch needs huge data + many GPUs.
+Student path here = fine-tune (LoRA/QLoRA) an open base model, then GGUF.
+EOF
+}
+
+project_dir() { echo "$HOME_AI/projects/$1"; }
+
+cmd="${1:-menu}"; shift || true
+case "$cmd" in
+  --help|-h|help) usage ;;
+  doctor) "$PY" "$STUDIO/scripts/hardware_detect.py" ;;
+  catalog) cat "$STUDIO/catalog/models.json" ;;
+  lessons)
+    if [ -n "${DISPLAY:-}" ] && command -v xdg-open >/dev/null; then
+      xdg-open "$STUDIO/lessons/01-dataset-ne-en.md" >/dev/null 2>&1 &
+    else cat "$STUDIO"/lessons/*.md; fi ;;
+  setup) exec bash "$STUDIO/scripts/setup_env.sh" "$@" ;;
+  install-llama) exec bash "$STUDIO/scripts/install_llama_cpp.sh" "$@" ;;
+  new)
+    name="${1:?project name required}"; tpl="${2:-custom}"
+    dir="$(project_dir "$name")"; mkdir -p "$dir/data" "$dir/output" "$dir/logs"
+    cp "$STUDIO/templates/config-small-1-3b-lora.yaml" "$dir/config.yaml"
+    cp "$STUDIO/sample-data/nepali-tutor-sample.jsonl" "$dir/data/sample.jsonl"
+    cat > "$dir/project.json" <<EOF2
+{"name": "$name", "template": "$tpl", "created_by": "Nepali AI Studio",
+ "developed_by": "::Balram.Com.Np::"}
+EOF2
+    echo "Project created: $dir (template: $tpl)"
+    echo "Next: nova-nepali-ai-studio prepare $name YOUR_FILES...  (or use data/sample.jsonl to try)"
+    echo "Privacy/copyright: only train on data you own or have a license for." ;;
+  prepare)
+    name="${1:?project name required}"; shift
+    "$PY" "$STUDIO/scripts/prepare_dataset.py" --out "$(project_dir "$name")/data" "$@" ;;
+  train)
+    name="${1:?project name required}"; dir="$(project_dir "$name")"
+    if [ ! -x "$VENV/bin/python" ]; then
+      echo "Training stack not installed yet. Run: nova-nepali-ai-studio setup"
+      echo "(One-click installer: PyTorch CPU + transformers/peft/trl; asks before downloading.)"
+      exit 1
+    fi
+    "$VENV/bin/python" "$STUDIO/scripts/train_lora.py" --config "$dir/config.yaml" --project "$dir" ;;
+  gguf)
+    name="${1:?project name required}"; quant="${2:-Q4_K_M}"; dir="$(project_dir "$name")"
+    "$PY" "$STUDIO/scripts/gguf_pipeline.py" --project "$dir" --name "$name" \
+      --quant "$quant" --out "$HOME_AI/models/$name" ;;
+  test)
+    name="${1:?project name required}"
+    gguf=$(ls "$HOME_AI/models/$name"/*.gguf 2>/dev/null | head -1)
+    [ -n "$gguf" ] || { echo "No GGUF yet. Run: nova-nepali-ai-studio gguf $name"; exit 1; }
+    LLAMA="$HOME/.local/share/nova-nepali-ai/llama.cpp/build/bin/llama-cli"
+    if [ -x "$LLAMA" ]; then exec "$LLAMA" -m "$gguf" -cnv -p "तपाईं नेपाली AI सहायक हुनुहुन्छ।"
+    elif command -v ollama >/dev/null; then
+      echo "Import to Ollama:  cd $HOME_AI/models/$name && ollama create $name -f Modelfile && ollama run $name"
+    else
+      echo "GGUF ready: $gguf"
+      echo "Install test tools: nova-nepali-ai-studio install-llama   (or use Ollama with the Modelfile)"
+    fi ;;
+  menu|*)
+    if [ -n "${DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+      choice=$(zenity --list --title="नेपाली AI Studio — Developed by ::Balram.Com.Np::" \
+        --width=620 --height=460 --column="चरण / Step" \
+        "1. Hardware check (मेरो कम्प्युटर कति सक्ने?)" \
+        "2. One-click setup (training stack download)" \
+        "3. New project (नयाँ प्रोजेक्ट: tutor/school/Lok Sewa/chat/doc Q&A)" \
+        "4. Lessons (पाठ: dataset, training, GGUF)" \
+        "5. Base model catalog (मोडेल छान्नुहोस्)" \
+        "6. About / honest limits" 2>/dev/null) || exit 0
+      case "$choice" in
+        1.*) qterminal -e sh -c 'nova-nepali-ai-studio doctor; read -p "Press Enter"' ;;
+        2.*) qterminal -e sh -c 'nova-nepali-ai-studio setup; read -p "Press Enter"' ;;
+        3.*) qterminal -e sh -c 'echo "Example:"; echo "  nova-nepali-ai-studio new my-tutor tutor"; echo "  nova-nepali-ai-studio prepare my-tutor ~/Documents/notes.txt"; echo "  nova-nepali-ai-studio train my-tutor"; echo "  nova-nepali-ai-studio gguf my-tutor Q4_K_M"; echo "  nova-nepali-ai-studio test my-tutor"; read -p "Press Enter"' ;;
+        4.*) exec nova-nepali-ai-studio lessons ;;
+        5.*) qterminal -e sh -c 'nova-nepali-ai-studio catalog; read -p "Press Enter"' ;;
+        6.*) exec nova-about ;;
+      esac
+    else
+      usage
+    fi ;;
+esac

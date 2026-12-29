@@ -1,0 +1,21 @@
+#!/bin/bash
+# First-run welcome / स्वागत - Developed by ::Balram.Com.Np::
+set -u
+MARK="$HOME/.config/novaos-welcomed"
+TEXT="नमस्ते! NovaOS 2027 Prototype मा स्वागत छ।
+Welcome to NovaOS 2027 — An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+• Super = Start menu | Super+Space = Nova AI / Search | Ctrl+Space = नेपाली keyboard
+• नेपाल हब: news, rashifal, NEPSE, gold/silver, government services
+• नेपाली AI Studio: train Nepali AI, one-click GGUF
+• Dictionary, Nepali Tools (BS date, Preeti/Roman converter), CAD/GIS,
+  Business, Designer, JupyterLab, Web Stack, Remote Support inside.
+• Software Packs (nova-pack) install heavy suites on demand.
+• Security: firewall on, servers OFF by default, AI learning OFF.
+• Help: /usr/share/doc/novaos/  |  About: nova-about"
+if [ "${1:-}" = "--first-run" ] && [ -f "$MARK" ]; then exit 0; fi
+mkdir -p "$(dirname "$MARK")"; touch "$MARK"
+if [ -n "${DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+  zenity --info --title="NovaOS — Developed by ::Balram.Com.Np::" --width=580 --text="$TEXT" 2>/dev/null || printf '%s\n' "$TEXT"
+else printf '%s\n' "$TEXT"; fi

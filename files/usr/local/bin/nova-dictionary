@@ -1,0 +1,142 @@
+#!/bin/bash
+# नेपाली शब्दकोश / Nova Nepali Dictionary - Developed by ::Balram.Com.Np::
+# An OS for all Nepali. Data: Wiktionary via kaikki.org (CC BY-SA/GFDL).
+set -u
+exec python3 - "$0" "$@" <<'PYEOF'
+import datetime, hashlib, json, os, sqlite3, subprocess, sys, unicodedata
+
+def find_db():
+    cands = [os.environ.get("NOVA_DICT_DB", ""),
+             "/usr/share/novaos/dictionary/nepali-dictionary.sqlite",
+             os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "../../share/novaos/dictionary/nepali-dictionary.sqlite")]
+    for c in cands:
+        if c and os.path.exists(c):
+            return c
+    return cands[1]
+
+# __file__ is '<stdin>' under heredoc; use argv[0] path instead
+try:
+    _self = os.path.abspath(sys.argv[1])
+except Exception:
+    _self = ""
+DB = os.environ.get("NOVA_DICT_DB") or next(
+    (c for c in ["/usr/share/novaos/dictionary/nepali-dictionary.sqlite",
+                 os.path.join(os.path.dirname(_self),
+                              "../../share/novaos/dictionary/nepali-dictionary.sqlite")]
+     if os.path.exists(c)),
+    "/usr/share/novaos/dictionary/nepali-dictionary.sqlite")
+STATE = os.path.join(os.path.expanduser("~/.local/share/nova-dictionary"))
+os.makedirs(STATE, exist_ok=True)
+
+def fold(s):
+    s = unicodedata.normalize("NFKD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).lower().strip()
+
+def fmt(r):
+    word, roman, pos, ipa, glosses, syn, ant, ex = r
+    lines = [f"{word}" + (f"  ({roman})" if roman else "") +
+             (f"  [{pos}]" if pos else "") + (f"  {ipa}" if ipa else "")]
+    for i, g in enumerate(json.loads(glosses or "[]"), 1):
+        lines.append(f"  {i}. {g}")
+    if json.loads(syn or "[]"):
+        lines.append("  Synonyms / पर्यायवाची: " + ", ".join(json.loads(syn)))
+    if json.loads(ant or "[]"):
+        lines.append("  Antonyms / विपरीतार्थक: " + ", ".join(json.loads(ant)))
+    for e in json.loads(ex or "[]")[:3]:
+        lines.append(f"  e.g. {e}")
+    return "\n".join(lines)
+
+COLS = "word,roman,pos,ipa,glosses,synonyms,antonyms,examples"
+
+def lookup(db, q):
+    rows = db.execute(f"SELECT {COLS} FROM entries WHERE word=?", (q,)).fetchall()
+    if rows:
+        return rows, "exact"
+    rows = db.execute(f"SELECT {COLS} FROM entries WHERE roman_ascii=?",
+                      (fold(q),)).fetchall()
+    if rows:
+        return rows, "roman"
+    # English -> Nepali reverse lookup via gloss search (word-boundary-ish)
+    rows = db.execute(
+        f"SELECT {COLS} FROM entries WHERE lower(glosses) LIKE ? LIMIT 20",
+        (f'%"{fold(q)}%',)).fetchall()
+    if not rows:
+        rows = db.execute(
+            f"SELECT {COLS} FROM entries WHERE lower(glosses) LIKE ? LIMIT 20",
+            (f"%{fold(q)}%",)).fetchall()
+    if rows:
+        return rows, "english"
+    rows = db.execute(f"SELECT {COLS} FROM entries WHERE word LIKE ? OR "
+                      f"roman_ascii LIKE ? LIMIT 20", (q + "%", fold(q) + "%")).fetchall()
+    return rows, "prefix"
+
+def record(name, line):
+    with open(os.path.join(STATE, name), "a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+
+def read_lines(name):
+    p = os.path.join(STATE, name)
+    return open(p, encoding="utf-8").read().splitlines() if os.path.exists(p) else []
+
+def gui(db):
+    while True:
+        r = subprocess.run(["zenity", "--entry", "--title=नेपाली शब्दकोश / Nepali Dictionary",
+                            "--text=शब्द लेख्नुहोस् (Nepali / Roman / English):\n"
+                            "Developed by ::Balram.Com.Np::",
+                            "--ok-label=खोज्नुहोस् Search", "--cancel-label=बन्द Close"],
+                           capture_output=True, text=True)
+        q = r.stdout.strip()
+        if r.returncode != 0 or not q:
+            return
+        rows, _ = lookup(db, q)
+        record("history.txt", q)
+        text = "\n\n".join(fmt(x) for x in rows) or f"'{q}' भेटिएन / not found."
+        subprocess.run(["zenity", "--info", "--title=" + q, "--width=520",
+                        "--text=" + text])
+
+def main():
+    args = sys.argv[2:]
+    if not os.path.exists(DB):
+        print(f"Dictionary database not found: {DB}", file=sys.stderr); return 1
+    db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    if args and args[0] in ("-h", "--help"):
+        print(__doc__ or "", "Usage: nova-dictionary [WORD | --word-of-day | "
+              "--fav WORD | --favorites | --history | --gui]\n"
+              "Examples: nova-dictionary घर | nova-dictionary house | "
+              "nova-dictionary ghar"); return 0
+    if args and args[0] == "--favorites":
+        print("\n".join(read_lines("favorites.txt")) or "(no favorites yet)"); return 0
+    if args and args[0] == "--history":
+        print("\n".join(read_lines("history.txt")[-30:]) or "(no history yet)"); return 0
+    if args and args[0] == "--fav":
+        if len(args) < 2:
+            print("Usage: nova-dictionary --fav WORD"); return 2
+        record("favorites.txt", args[1]); print("★", args[1]); return 0
+    if args and args[0] == "--word-of-day":
+        n = db.execute("SELECT COUNT(*) FROM entries WHERE glosses!='[]'").fetchone()[0]
+        idx = int(hashlib.sha256(datetime.date.today().isoformat().encode())
+                  .hexdigest(), 16) % n
+        row = db.execute(f"SELECT {COLS} FROM entries WHERE glosses!='[]' "
+                         f"LIMIT 1 OFFSET ?", (idx,)).fetchone()
+        print("आजको शब्द / Word of the day:"); print(fmt(row)); return 0
+    if not args or args[0] == "--gui":
+        if os.environ.get("DISPLAY") and subprocess.run(
+                ["which", "zenity"], capture_output=True).returncode == 0:
+            gui(db); return 0
+        if not args:
+            print("Usage: nova-dictionary WORD  (घर / house / ghar)"); return 0
+    q = " ".join(a for a in args if a != "--gui")
+    rows, how = lookup(db, q)
+    record("history.txt", q)
+    if not rows:
+        print(f"'{q}' भेटिएन / not found. Try Nepali (घर), Roman (ghar) or English (house).")
+        return 1
+    if how == "english":
+        print(f"English '{q}' → Nepali:")
+    print("\n\n".join(fmt(r) for r in rows[:10]))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+PYEOF

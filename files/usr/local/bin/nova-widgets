@@ -1,0 +1,13 @@
+#!/bin/bash
+# NovaOS Widgets panel: clock, calendar, system snapshot (no telemetry, no ads).
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-widgets"; exit 0; fi
+info="$(date '+%A %d %B %Y  %H:%M')
+$(cal 2>/dev/null)
+Memory: $(free -h | awk '/^Mem:/{print $3" used / "$2" total"}')
+Disk /: $(df -h / | awk 'NR==2{print $3" used / "$2" total"}')
+Battery: $(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1 || echo 'AC / none')%
+Network: $(nmcli -t -f STATE general 2>/dev/null || echo unknown)
+Firewall: $(ufw status 2>/dev/null | head -1 || echo 'see Security Center')"
+if command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+  zenity --info --title="NovaOS Widgets" --width=420 --text="$info" 2>/dev/null
+else echo "$info"; fi

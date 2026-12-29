@@ -1,0 +1,4 @@
+#!/bin/bash
+# Spotlight/Launchpad-style app search + grid launcher.
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-search  (app search / Launchpad)"; exit 0; fi
+exec rofi -show drun -show-icons -theme-str 'window {width: 60%; border-radius: 18px;} listview {columns: 4; lines: 6;} element {orientation: vertical;} element-icon {size: 48px;}'

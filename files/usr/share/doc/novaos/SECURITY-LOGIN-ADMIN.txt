@@ -1,0 +1,40 @@
+NovaOS Security, Login, Accounts and Admin Control Panel
+An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::  Theme #336699  No Google needed
+
+LOGIN (local account is primary)
+- Strong local password + optional PIN unlock (rate-limited; password required
+  after reboot and after failed PIN attempts). Screen lock, LUKS disk
+  encryption in installer, recovery key/backup codes: store offline.
+- 2FA: TOTP authenticator enroll/verify, backup codes, FIDO2/WebAuthn
+  security keys where hardware/browser support it. Email/SMS 2FA only if
+  you configure a provider; SIM-swap warning.
+- Fingerprint: fprintd/libpam-fprintd where hardware supported; enroll,
+  test, remove in Security Center; password fallback always.
+- Face unlock: Howdy-style IR camera pack only where hardware supports;
+  biometric templates stay local, never cloud; spoof warning; password
+  after reboot/failures.
+- NFC/smart-card: pcscd/OpenSC/PAM where reader+card support it; revoke
+  lost card/key immediately. Trusted Bluetooth unlock off by default.
+
+ACCOUNT LINKING (optional, not OS login)
+- Gmail/Microsoft 365/Facebook/Twitter-X/Apple ID: optional app/account
+  linking via official OAuth/web flows only; tokens in keyring; revoke
+  anytime. Apple ID and WhatsApp have no general OS-login API.
+- WhatsApp: official WhatsApp Web QR linking in browser only; no unofficial
+  automation, no credential storage. Scam warning: bank/government never
+  ask for OTP/password/remote access.
+
+ADMIN CONTROL PANEL
+- Dashboard: CPU/RAM/disk/battery, services, updates, failed services.
+- Apps add/remove/update, permissions, autostart. Users add/remove/lock,
+  admin rights, password/PIN/2FA/NFC/fingerprint/face management.
+- Features enable/disable: Nepal Hub AI learning (off default), web/mail
+  servers (off default), remote support, Bluetooth/Wi-Fi, firewall/AppArmor.
+- Reset: app settings, desktop, network, factory reset guidance with backup
+  warning and type-to-confirm. Never delete user data without confirmation.
+- Snapshot/backup/rollback: Timeshift/Btrfs where filesystem supports,
+  restore point before updates, config backup, ERP/CRM/AI data backup,
+  export/import settings, previous-kernel rollback guidance.
+- Storage cleanup, network diagnostics, Driver Center, log viewer.
+- Safety: sudo/admin confirmation, dry-run preview, audit log.

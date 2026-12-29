@@ -1,0 +1,80 @@
+#!/bin/bash
+# NovaOS one-click software packs (official Debian/Flatpak/official sources).
+# Developed by ::Balram.Com.Np:: - An OS for all Nepali.
+# Heavy suites are packs so the ISO stays reasonable; core apps are preinstalled.
+set -u
+confirm() { printf "%s [y/N] " "$1"; read -r a; case "$a" in y|Y|yes) return 0;; *) echo Cancelled.; exit 0;; esac; }
+apt_install() { echo "Packages (Debian official, open-source unless noted): $*"; confirm "Install now? (download size shown by apt)"; sudo apt-get update && sudo apt-get install -y "$@"; }
+case "${1:-list}" in
+  list|menu)
+    cat <<'EOF'
+NovaOS Software Packs — Developed by ::Balram.Com.Np::
+Preinstalled core: FreeCAD, LibreCAD, OpenSCAD, SolveSpace, QGIS, GRASS,
+GDAL, Octave, ngspice, GnuCash, Krita, Scribus, Kdenlive, Git, JupyterLab,
+kubectl, Node, PHP, Go, Java, Kotlin, Gradle, adb, Apache/Nginx/Caddy,
+MariaDB, PostgreSQL, Redis, Postfix/Dovecot mail, Remmina remote desktop.
+One-click packs:
+  nova-pack engineering   KiCad PCB + OpenFOAM CFD + SAGA GIS
+  nova-pack gis           SAGA + QGIS plugins guidance
+  nova-pack designer      Darktable + Shotcut + LMMS + MuseScore
+  nova-pack craft         Blender + PrusaSlicer + Cura (3D/print)
+  nova-pack business      phpMyAdmin + ERP guidance (Dolibarr/Tryton/ERPNext web)
+  nova-pack developer     Rust + Ruby + Tomcat + Python data science + Git Cola
+  nova-pack android       Android Studio + Flutter (official, heavy, license)
+  nova-pack swift         Swift toolchain for Linux (swift.org official)
+  nova-pack kubernetes    kind/minikube/k3s local cluster + Helm (official)
+  nova-pack server        Tomcat + phpMyAdmin + ClamAV + SpamAssassin
+  nova-pack mail          Mailpit dev catcher guidance + Roundcube config help
+  nova-pack webdesign     Penpot self-host (Podman) + DDEV/Lando guidance
+  nova-pack xampp         XAMPP for Linux (official Apache Friends, proprietary-free stack)
+  nova-pack remote        AnyDesk / TeamViewer (PROPRIETARY, official, warnings)
+  nova-pack artcraft      ArtCraft apps catalog (official getartcraft.com)
+EOF
+    ;;
+  engineering) apt_install kicad openfoam saga ;;
+  gis) apt_install saga; echo "QGIS plugins: Plugins > Manage and Install Plugins (official repo). Nepal data: see /usr/share/doc/novaos/GIS-NEPAL.txt" ;;
+  designer) apt_install darktable shotcut lmms musescore3 ;;
+  craft) apt_install blender prusa-slicer cura ;;
+  business) apt_install phpmyadmin; echo "ERP: Dolibarr/Tryton/ERPNext are heavy server apps - see /usr/share/doc/novaos/BUSINESS-NEPAL.txt for official install guidance." ;;
+  developer) apt_install rustc cargo ruby-full tomcat10 python3-numpy python3-pandas python3-matplotlib python3-sklearn git-cola buildah skopeo ;;
+  server) apt_install tomcat10 phpmyadmin clamav spamassassin gunicorn uvicorn ;;
+  android)
+    echo "Android Studio + Flutter are heavy official downloads with their own licenses."
+    echo "Official: https://developer.android.com/studio  https://docs.flutter.dev/get-started/install/linux"
+    echo "Preinstalled already: OpenJDK, Kotlin, Gradle, adb/fastboot. Waydroid tests APKs."
+    confirm "Open official Android Studio download page?"
+    xdg-open https://developer.android.com/studio >/dev/null 2>&1 & ;;
+  swift)
+    echo "Swift for Linux (official swift.org). NOTE: Xcode/SwiftUI/iOS simulator/App Store"
+    echo "signing require a Mac with Xcode - NovaOS cannot preinstall those legally."
+    echo "Official: https://www.swift.org/install/linux/"
+    confirm "Open official Swift install page?"
+    xdg-open https://www.swift.org/install/linux/ >/dev/null 2>&1 & ;;
+  kubernetes)
+    echo "Preinstalled: kubectl, kustomize, kubectx, Podman. Local cluster options:"
+    echo "kind: https://kind.sigs.k8s.io/  minikube: https://minikube.sigs.k8s.io/"
+    echo "k3s: https://k3s.io/  Helm: https://helm.sh/docs/intro/install/"
+    echo "Services stay OFF until you start a cluster."
+    confirm "Open official kind quick-start?"
+    xdg-open https://kind.sigs.k8s.io/docs/user/quick-start/ >/dev/null 2>&1 & ;;
+  mail)
+    echo "Preinstalled: Postfix + Dovecot + Rspamd + OpenDKIM + Roundcube (OFF by default)."
+    echo "Mailpit dev catcher (official): https://mailpit.axllent.org/docs/install/"
+    echo "Panel: nova-web-stack mail  |  Public mail warnings in /usr/share/doc/novaos/MAIL-SERVER.txt" ;;
+  webdesign)
+    echo "Penpot (open-source design, self-host with Podman): https://help.penpot.app/technical-guide/"
+    echo "DDEV: https://ddev.com/  Lando: https://lando.dev/  (container dev stacks)"
+    echo "Preinstalled: Nova Web Designer templates + Inkscape/GIMP/Krita/Scribus."
+    confirm "Open Penpot self-host guide?"
+    xdg-open https://help.penpot.app/technical-guide/ >/dev/null 2>&1 & ;;
+  xampp)
+    echo "XAMPP for Linux is by Apache Friends; Nova Web Stack is the preinstalled"
+    echo "MAMP/XAMPP-equivalent (Apache/Nginx/Caddy + PHP + MariaDB + Adminer)."
+    echo "MAMP/Laragon/WampServer/Herd are Mac/Windows only - no Linux version."
+    echo "Official XAMPP: https://www.apachefriends.org/download.html"
+    confirm "Open official XAMPP download page?"
+    xdg-open https://www.apachefriends.org/download.html >/dev/null 2>&1 & ;;
+  remote) exec nova-remote-support install ;;
+  artcraft) exec nova-artcraft ;;
+  *) echo "Usage: nova-pack [list|engineering|gis|designer|craft|business|developer|android|swift|kubernetes|server|mail|webdesign|xampp|remote|artcraft]"; exit 1 ;;
+esac

@@ -1,0 +1,19 @@
+Package: linux-image-amd64 linux-image-* linux-headers-amd64 linux-headers-* hyperv-daemons
+Pin: release n=trixie-backports
+Pin-Priority: 990
+
+Package: *mesa* libegl* libgbm* libdrm* libvulkan* libgl*
+Pin: release n=trixie-backports
+Pin-Priority: 990
+
+Package: libreoffice*
+Pin: release n=trixie-backports
+Pin-Priority: 990
+
+Package: waydroid libgbinder* libglibutil* python3-gbinder
+Pin: release n=trixie-backports
+Pin-Priority: 990
+
+Package: linux-base
+Pin: release n=trixie-backports
+Pin-Priority: 990

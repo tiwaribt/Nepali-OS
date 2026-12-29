@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- NovaOS 2027 original icon, GPL-3.0-or-later, Developed by ::Balram.Com.Np:: -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#003893"/></linearGradient></defs>
+<rect x="6" y="6" width="116" height="116" rx="30" fill="url(#g)"/>
+<rect x="6" y="6" width="116" height="58" rx="30" fill="#ffffff" opacity="0.14"/>
+<rect x="6" y="6" width="116" height="116" rx="30" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+<circle cx="64" cy="64" r="34" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="46" r="6" fill="#ffffff"/><path d="M64 60v26" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

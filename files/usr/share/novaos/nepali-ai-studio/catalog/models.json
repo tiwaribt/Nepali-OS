@@ -1,0 +1,24 @@
+{
+  "note": "Base models download on demand only (no large model in ISO). Sizes approx. ALWAYS check the model card license before training/publishing. Developed by ::Balram.Com.Np::",
+  "models": [
+    {"id": "Qwen/Qwen2.5-0.5B-Instruct", "params": "0.5B", "download_gb": 1.0,
+     "ram": "4-8 GB (CPU demo)", "license": "Apache-2.0 (verify on model card)",
+     "preset": "Tiny CPU demo", "nepali": "basic"},
+    {"id": "Qwen/Qwen2.5-1.5B-Instruct", "params": "1.5B", "download_gb": 3.1,
+     "ram": "8-16 GB / small GPU", "license": "Apache-2.0 (verify on model card)",
+     "preset": "Small 1-3B LoRA", "nepali": "moderate"},
+    {"id": "Qwen/Qwen2.5-3B-Instruct", "params": "3B", "download_gb": 6.2,
+     "ram": "16 GB / 8 GB VRAM QLoRA", "license": "Qwen license - check terms before publish",
+     "preset": "Small 1-3B LoRA", "nepali": "moderate-good"},
+    {"id": "Qwen/Qwen2.5-7B-Instruct", "params": "7B", "download_gb": 15.2,
+     "ram": "16-32 GB / 12+ GB VRAM QLoRA", "license": "Apache-2.0 (verify on model card)",
+     "preset": "Medium 7-8B QLoRA", "nepali": "good"},
+    {"id": "meta-llama/Llama-3.2-3B-Instruct", "params": "3B", "download_gb": 6.4,
+     "ram": "16 GB / 8 GB VRAM QLoRA", "license": "Llama license - gated, accept terms first",
+     "preset": "Small 1-3B LoRA", "nepali": "moderate"},
+    {"id": "google/gemma-2-2b-it", "params": "2B", "download_gb": 5.2,
+     "ram": "16 GB / 8 GB VRAM QLoRA", "license": "Gemma terms - gated, accept terms first",
+     "preset": "Small 1-3B LoRA", "nepali": "moderate"}
+  ],
+  "big_model_note": "Training a big model from scratch needs TB-scale licensed data and many GPUs for weeks. Student path: fine-tune open base models above, then one-click GGUF."
+}

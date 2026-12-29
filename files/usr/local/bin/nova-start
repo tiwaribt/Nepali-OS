@@ -1,0 +1,67 @@
+#!/bin/bash
+# NovaOS Start menu (Windows-11-inspired, original NovaOS design) via rofi.
+# Search at top (type to filter), pinned apps, all apps, user, power.
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-start  (opens Start menu)"; exit 0; fi
+choice=$(printf '%s\n' \
+  "🔍  Search apps (Spotlight-style)" \
+  "📁  Files" "🌐  Firefox" "📝  LibreOffice Writer" "📊  LibreOffice Calc" \
+  "📽  LibreOffice Impress" "📄  PDF Reader (Okular)" "🎬  VLC Media Player" \
+  "🗜  Archive Manager (7-Zip)" "🧩  Compatibility Center" \
+  "⬇  Install Windows / Android / Mac App" "🛍  App Store (Discover + Flatpak)" \
+  "🎨  GIMP" "✉  Thunderbird Mail" "🔐  KeePassXC Passwords" \
+  "🖥  Windows VM (Virt-Manager, your licensed Windows)" \
+  "🤖  Android Apps (Waydroid - use Wayland session)" \
+  "🔧  Driver Center" "🇳🇵  नेपाल हब Nepal Hub" "🤖  Nova AI (Local)" "📑  Office Installer" "📕  Nova PDF Studio" "🛡  Security Center" "⚙  Settings" "⌨  Terminal" \
+  "🎓  नेपाली AI Studio (Train + GGUF)" "📖  नेपाली शब्दकोश Dictionary" "🧰  नेपाली उपकरण Nepali Tools" \
+  "📐  CAD (FreeCAD/LibreCAD)" "🗺  GIS (QGIS/GRASS)" "💼  Business (GnuCash)" "🎨  Designer (Krita/Scribus)" \
+  "💻  JupyterLab" "🌐  Nova Web Stack (MAMP/XAMPP)" "🖥  Remote Support" "🖌  ArtCraft Apps" "📦  Software Packs" \
+  "💿  Install NovaOS (live mode)" \
+  "ℹ  About NovaOS — Developed by ::Balram.Com.Np::" \
+  "👤  User: ${USER:-nova}   •   NovaOS 2027 • An OS for all Nepali" \
+  "🔒  Lock" "↻  Restart" "⏻  Shut Down" \
+  | rofi -dmenu -i -p "Start  •  type to search" -theme-str 'window {width: 46%; border-radius: 18px;} listview {lines: 14;}')
+case "$choice" in
+  *Search*) exec nova-search ;;
+  *Files*) exec pcmanfm-qt ;;
+  *Firefox*) exec firefox-esr ;;
+  *Writer*) exec libreoffice --writer ;;
+  *Calc*) exec libreoffice --calc ;;
+  *Impress*) exec libreoffice --impress ;;
+  *PDF*) exec okular ;;
+  *VLC*) exec vlc ;;
+  *Archive*) exec ark ;;
+  *"Compatibility Center"*) exec nova-compat-center ;;
+  *"Install Windows"*) exec nova-install-app ;;
+  *"App Store"*) exec nova-app-store ;;
+  *GIMP*) exec gimp ;;
+  *Thunderbird*) exec thunderbird ;;
+  *KeePassXC*) exec keepassxc ;;
+  *"Windows VM"*) exec virt-manager ;;
+  *Android*) exec nova-compat-center ;;
+  *"Driver Center"*) exec nova-driver-center ;;
+  *Nepal*) exec nova-nepal-hub menu ;;
+  *"Nova AI"*) exec nova-ai menu ;;
+  *"Office Installer"*) exec nova-office-installer ;;
+  *"PDF Studio"*) exec nova-pdf-studio ;;
+  *"Security Center"*) exec nova-security-center ;;
+  *Settings*) exec lxqt-config ;;
+  *Terminal*) exec qterminal ;;
+  *"Install NovaOS"*) exec nova-installer ;;
+  *"About NovaOS"*) exec nova-about ;;
+  *"AI Studio"*) exec nova-nepali-ai-studio menu ;;
+  *Dictionary*) exec nova-dictionary ;;
+  *"Nepali Tools"*) exec nova-nepali-tools ;;
+  *CAD*) exec freecad ;;
+  *GIS*) exec qgis ;;
+  *Business*) exec gnucash ;;
+  *Designer*) exec krita ;;
+  *JupyterLab*) qterminal -e sh -c 'jupyter lab --ip=127.0.0.1 --notebook-dir=$HOME' ;;
+  *"Web Stack"*) exec nova-web-stack menu ;;
+  *"Remote Support"*) exec nova-remote-support menu ;;
+  *ArtCraft*) qterminal -e sh -c 'nova-artcraft; read -p "Press Enter"' ;;
+  *"Software Packs"*) qterminal -e sh -c 'nova-pack list; read -p "Pack name: " p; nova-pack $p' ;;
+  *User:*) exec nova-about ;;
+  *Lock*) exec loginctl lock-session ;;
+  *Restart*) exec systemctl reboot ;;
+  *"Shut Down"*) exec systemctl poweroff ;;
+esac

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=नेपाल हब (Nepal Hub)
+Comment=Nepali news, rashifal, NEPSE, gold/silver, forex, government services
+Exec=nova-nepal-hub menu
+Icon=nova-nepal
+Categories=Network;Utility;

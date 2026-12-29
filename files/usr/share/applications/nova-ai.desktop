@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova AI (Local)
+Comment=Local-first AI assistant - private, offline after model download
+Exec=nova-ai menu
+Icon=nova-ai
+Categories=Utility;System;

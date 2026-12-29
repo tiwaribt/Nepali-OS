@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Compatibility Center
+Comment=What Windows, Android and Mac apps can and cannot run
+Exec=nova-compat-center
+Icon=nova-compat
+Categories=System;Utility;

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Nova Admin Control Panel - Developed by ::Balram.Com.Np::
+zenity --list --title="Nova Admin Control Panel #336699" --text="Developed by ::Balram.Com.Np:: - Admin actions ask sudo confirmation. Destructive actions need type-to-confirm + backup." --column="Section" --width=520 --height=480 \
+ "Dashboard: CPU/RAM/disk/services/updates" \
+ "Apps: add/remove/update, permissions, autostart" \
+ "Users: add/remove/lock, PIN/2FA/NFC/fingerprint/face" \
+ "Features: Nepal Hub AI, web/mail servers, remote, firewall" \
+ "Printers: Canon HP Brother Epson Pantum Sharp Toshiba" \
+ "Reset: app/desktop/network/factory (backup first)" \
+ "Snapshot/Backup/Rollback: Timeshift/Btrfs, ERP data" \
+ "Storage/Network/Drivers/Logs" >/dev/null 2>&1 || cat /usr/share/doc/novaos/SECURITY-LOGIN-ADMIN.txt

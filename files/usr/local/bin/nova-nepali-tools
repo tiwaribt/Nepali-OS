@@ -1,0 +1,143 @@
+#!/bin/bash
+# नेपाली उपकरण / Nova Nepali Tools - Developed by ::Balram.Com.Np::
+# An OS for all Nepali: BS calendar, converters, units, keyboard help.
+set -u
+exec python3 - "$0" "$@" <<'PYEOF'
+import datetime, os, subprocess, sys
+
+_self = os.path.abspath(sys.argv[1])
+for _p in ["/usr/share/novaos/nepali-tools",
+           os.path.join(os.path.dirname(_self), "../../share/novaos/nepali-tools")]:
+    if os.path.exists(os.path.join(_p, "nepali_tools.py")):
+        sys.path.insert(0, _p); TOOLS_DIR = _p; break
+else:
+    TOOLS_DIR = "/usr/share/novaos/nepali-tools"; sys.path.insert(0, TOOLS_DIR)
+import nepali_tools as nt
+
+USAGE = """नेपाली उपकरण / Nova Nepali Tools - Developed by ::Balram.Com.Np::
+Usage: nova-nepali-tools [command] [args]   (no command = GUI menu if DISPLAY)
+  today                     Today's BS + AD date
+  ad2bs YYYY-MM-DD          AD -> BS      bs2ad YYYY-MM-DD   BS -> AD
+  calendar [BS_YEAR MONTH]  BS month view with AD days
+  fiscal [YYYY-MM-DD BS]    Nepal fiscal year (starts Shrawan 1)
+  age YYYY-MM-DD [ON_DATE]  Age calculator (AD birth date)
+  holidays                  Major Nepal public holidays (dates vary)
+  roman TEXT...             Roman Nepali -> Unicode (mero naam -> मेरो नाम)
+  to-roman TEXT...          Unicode -> Roman (basic)
+  preeti TEXT...            Preeti -> Unicode
+  to-preeti TEXT...         Unicode -> Preeti
+  digits TEXT               English digits -> Nepali digits (२०८३)
+  en-digits TEXT            Nepali digits -> English digits
+  words NUMBER              Number in Nepali words
+  npr AMOUNT                NPR formatting (रु. १२,३४,५६७)
+  ropani R [A P D]          Ropani/aana/paisa/daam -> sq m / sq ft
+  to-ropani SQM             sq m -> ropani/aana/paisa/daam
+  bigha B [K D]             Bigha/kattha/dhur -> sq m / sq ft
+  to-bigha SQM              sq m -> bigha/kattha/dhur
+  tola N | gram N           Tola <-> gram (gold/silver)
+  keyboard                  Nepali keyboard help (fcitx5, Ctrl+Space)
+  onboard                   On-screen keyboard (onboard)
+  templates                 List Nepali letter/CV templates
+  menu                      GUI menu (zenity)"""
+
+def show(text):
+    print(text)
+    if os.environ.get("DISPLAY") and "--gui" in sys.argv:
+        subprocess.run(["zenity", "--info", "--width=560",
+                        "--title=नेपाली उपकरण / Nepali Tools", "--text=" + str(text)])
+
+def gui_menu():
+    items = [("today", "आजको मिति / Today BS+AD"), ("calendar", "पात्रो / BS Calendar"),
+             ("holidays", "बिदा / Holidays"), ("keyboard", "किबोर्ड / Keyboard help"),
+             ("templates", "ढाँचा / Templates"), ("onboard", "On-screen keyboard")]
+    r = subprocess.run(["zenity", "--list", "--title=नेपाली उपकरण / Nepali Tools",
+                        "--text=Developed by ::Balram.Com.Np:: — An OS for all Nepali\n"
+                        "CLI: nova-nepali-tools --help for converters",
+                        "--column=cmd", "--column=Tool", "--hide-column=1",
+                        "--width=460", "--height=380"] +
+                       [x for pair in items for x in pair],
+                       capture_output=True, text=True)
+    choice = r.stdout.strip()
+    if choice:
+        run([choice, "--gui"])
+
+def run(args):
+    args = [a for a in args if a != "--gui"]
+    cmd = args[0] if args else "menu"
+    rest = args[1:]
+    try:
+        if cmd in ("-h", "--help", "help"): print(USAGE)
+        elif cmd == "menu":
+            if os.environ.get("DISPLAY") and subprocess.run(
+                    ["which", "zenity"], capture_output=True).returncode == 0:
+                gui_menu()
+            else:
+                print(USAGE)
+        elif cmd == "today":
+            t = datetime.date.today()
+            show(nt.fmt_ad(t) + "\n" + nt.fiscal_year_bs(*nt.ad_to_bs(t)))
+        elif cmd == "ad2bs": show(nt.fmt_ad(rest[0]))
+        elif cmd == "bs2ad":
+            y, m, d = (int(x) for x in nt.en_digits(rest[0]).split("-"))
+            show(nt.fmt_bs(y, m, d))
+        elif cmd == "calendar":
+            if rest: y, m = int(rest[0]), int(rest[1])
+            else: y, m, _ = nt.ad_to_bs(datetime.date.today())
+            show(nt.calendar_month(y, m))
+        elif cmd == "fiscal":
+            if rest:
+                y, m, d = (int(x) for x in nt.en_digits(rest[0]).split("-"))
+            else:
+                y, m, d = nt.ad_to_bs(datetime.date.today())
+            show(nt.fiscal_year_bs(y, m, d))
+        elif cmd == "age": show(nt.age(rest[0], rest[1] if len(rest) > 1 else None))
+        elif cmd == "holidays": show(nt.holidays_text())
+        elif cmd == "roman": show(nt.roman_to_unicode(" ".join(rest)))
+        elif cmd == "to-roman": show(nt.unicode_to_roman(" ".join(rest)))
+        elif cmd == "preeti": show(nt.preeti_to_unicode(" ".join(rest)))
+        elif cmd == "to-preeti": show(nt.unicode_to_preeti(" ".join(rest)))
+        elif cmd == "digits": show(nt.ne_digits(" ".join(rest)))
+        elif cmd == "en-digits": show(nt.en_digits(" ".join(rest)))
+        elif cmd == "words":
+            n = int(nt.en_digits(rest[0]))
+            show(f"{nt.ne_digits(n)} = {nt.number_to_nepali_words(n)}")
+        elif cmd == "npr": show(nt.npr_format(float(nt.en_digits(rest[0]))))
+        elif cmd == "ropani":
+            v = [float(x) for x in rest] + [0, 0, 0]
+            sqm, sqft = nt.ropani_to_area(*v[:4])
+            show(f"{rest} ropani/aana/paisa/daam = {sqm:,.2f} sq m = {sqft:,.2f} sq ft")
+        elif cmd == "to-ropani":
+            r, a, p, d = nt.area_to_ropani(float(rest[0]))
+            show(f"{rest[0]} sq m = {r} ropani {a} aana {p} paisa {d:.2f} daam")
+        elif cmd == "bigha":
+            v = [float(x) for x in rest] + [0, 0]
+            sqm, sqft = nt.bigha_to_area(*v[:3])
+            show(f"{rest} bigha/kattha/dhur = {sqm:,.2f} sq m = {sqft:,.2f} sq ft")
+        elif cmd == "to-bigha":
+            b, k, d = nt.area_to_bigha(float(rest[0]))
+            show(f"{rest[0]} sq m = {b} bigha {k} kattha {d:.2f} dhur")
+        elif cmd == "tola": show(f"{rest[0]} tola = {nt.tola_to_gram(float(rest[0])):.3f} gram")
+        elif cmd == "gram": show(f"{rest[0]} gram = {nt.gram_to_tola(float(rest[0])):.4f} tola")
+        elif cmd == "keyboard":
+            p = os.path.join(TOOLS_DIR, "KEYBOARD-HELP.txt")
+            show(open(p, encoding="utf-8").read() if os.path.exists(p)
+                 else "Ctrl+Space switches fcitx5 Nepali/English.")
+        elif cmd == "onboard":
+            if subprocess.run(["which", "onboard"], capture_output=True).returncode == 0:
+                subprocess.Popen(["onboard"])
+                print("On-screen keyboard launched (onboard).")
+            else:
+                print("onboard is not installed. Install: sudo apt install onboard")
+        elif cmd == "templates":
+            d = os.path.join(TOOLS_DIR, "templates")
+            files = sorted(os.listdir(d)) if os.path.isdir(d) else []
+            show("Templates in " + d + ":\n" + "\n".join("  " + f for f in files))
+        else:
+            print("Unknown command:", cmd); print(USAGE); return 2
+    except (ValueError, IndexError) as e:
+        print("Error:", e); return 1
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[2:]))
+PYEOF

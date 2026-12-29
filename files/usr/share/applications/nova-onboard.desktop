@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=On-Screen Keyboard (नेपाली)
+Comment=On-screen keyboard (onboard) for Nepali typing - Developed by ::Balram.Com.Np::
+Exec=nova-nepali-tools onboard
+Icon=nova-nepali-tools
+Categories=Utility;Accessibility;
+Terminal=false

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Get More Apps
+Comment=Optional heavy apps: Inkscape, OBS, Blender, Kdenlive and more
+Exec=qterminal -e nova-get-more-apps list
+Icon=software-properties
+Categories=System;PackageManager;

@@ -1,0 +1,57 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+NovaOS Driver Center - Online Driver List (official Debian packages only)
+==========================================================================
+Windows .inf/.sys and macOS .kext/DriverKit drivers CANNOT be installed on
+NovaOS: they target a different kernel. Use the native Linux driver below.
+Detect your hardware first:  nova-driver-center --list   (lspci -nnk, lsusb)
+Install open-source packages:  sudo apt install PACKAGE
+Proprietary firmware/drivers are marked [NON-FREE OPTIONAL]. They are not
+preinstalled (open-source default). Install only if hardware needs them:
+  nova-driver-center --install-optional PACKAGE   (warns + uses Debian repos)
+Never download drivers from random driver sites.
+
+GRAPHICS
+  Intel GPU        mesa-vulkan-drivers libgl1-mesa-dri (preinstalled, open-source)
+  AMD GPU          mesa-vulkan-drivers (preinstalled) + [NON-FREE OPTIONAL] firmware-amd-graphics
+  NVIDIA GPU       nouveau (in kernel, open-source, basic) or
+                   [NON-FREE OPTIONAL] nvidia-driver (proprietary, best 3D)
+  Check:           glxinfo -B ; vulkaninfo --summary
+
+WI-FI / BLUETOOTH  (kernel drivers are open-source; many need firmware blobs)
+  Intel            [NON-FREE OPTIONAL] firmware-iwlwifi
+  Realtek          [NON-FREE OPTIONAL] firmware-realtek
+  Broadcom         [NON-FREE OPTIONAL] firmware-brcm80211 (+ broadcom-sta-dkms, non-free)
+  Atheros/Qualcomm ath9k works free; ath10k/ath11k/ath12k [NON-FREE OPTIONAL] firmware-atheros
+  MediaTek         [NON-FREE OPTIONAL] firmware-misc-nonfree
+  Bluetooth        bluez (preinstalled) + firmware above for combo cards
+
+ETHERNET / AUDIO / OTHER
+  Realtek Ethernet [NON-FREE OPTIONAL] firmware-realtek (r8169 kernel driver)
+  Intel audio DSP  [NON-FREE OPTIONAL] firmware-sof-signed ; ALSA/PipeWire preinstalled
+  Touchpad/mouse   libinput (preinstalled, open-source)
+  Webcam           kernel UVC driver (most USB webcams, no install needed)
+  Fingerprint      fprintd libpam-fprintd (preinstalled; reader support varies)
+  Thunderbolt      bolt (preinstalled)
+  CPU microcode    [NON-FREE OPTIONAL] intel-microcode / amd64-microcode
+  Firmware updates fwupd + LVFS (preinstalled): nova-driver-center --check-firmware
+                   Only vendors who publish to LVFS are covered.
+
+PRINTERS / SCANNERS
+  CUPS + printer-driver-gutenprint + hplip (preinstalled). Add printer in
+  Print Settings; most modern printers work driverless (IPP Everywhere/AirPrint).
+  A printer .ppd file from Windows/Mac can often be used in CUPS (exception).
+  Scanners: sane-airscan + simple-scan (preinstalled, eSCL/AirScan + SANE).
+
+OUT-OF-TREE DRIVERS (DKMS)
+  dkms + linux-headers-amd64 are preinstalled for optional modules.
+  WARNING: unsigned DKMS modules will not load with Secure Boot on; you must
+  sign them (MOK enrollment) or disable Secure Boot (not recommended).
+
+IF A DEVICE IS MISSING
+  1. nova-driver-center --list  -> note vendor:device ID and driver in use.
+  2. Check missing-firmware hints in that output.
+  3. Install the matching package above, reboot, test again.
+  4. Still stuck? Search the exact ID + "linux" - or use a USB adapter with
+     free-driver support (e.g. ath9k_htc Wi-Fi) to keep a fully open system.

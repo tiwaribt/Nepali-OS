@@ -1,0 +1,23 @@
+#!/bin/bash
+# NovaOS Office Installer - legal options only. No activation bypass.
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-office-installer"; exit 0; fi
+choice=$(printf '%s\n' \
+ "📝 LibreOffice (preinstalled, free/open-source) - open Writer" \
+ "🔧 Repair/update LibreOffice via apt" \
+ "🪟 ONLYOFFICE Desktop (optional Flatpak, modern MS-like UI)" \
+ "☁ Microsoft 365 Web - Word/Excel/PowerPoint in Firefox (Microsoft account)" \
+ "☁ Google Docs/Sheets/Slides in Firefox" \
+ "💻 Microsoft Office for Windows (your license, inside Windows VM)" \
+ | rofi -dmenu -i -p "Office Installer" -theme-str 'window {width: 52%; border-radius: 16px;}')
+case "$choice" in
+  *"open Writer"*) exec libreoffice --writer ;;
+  *Repair*) qterminal -e sh -c 'sudo apt update && sudo apt install -y libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-draw; echo Done; read -p "Press Enter"' ;;
+  *ONLYOFFICE*)
+    if command -v zenity >/dev/null; then zenity --info --title="ONLYOFFICE" --width=520 --text="ONLYOFFICE Desktop Editors is optional (not preinstalled).\nInstall from App Store (Discover > Flatpak > ONLYOFFICE) after adding Flathub, or:\nflatpak install flathub org.onlyoffice.desktopeditors\nCheck its license in the store listing before installing." 2>/dev/null; fi
+    exec nova-app-store ;;
+  *"Microsoft 365"*) exec firefox-esr https://www.microsoft365.com ;;
+  *Google*) exec firefox-esr https://docs.google.com ;;
+  *"Windows VM"*|*"Microsoft Office for Windows"*)
+    if command -v zenity >/dev/null; then zenity --info --title="Microsoft Office (licensed)" --width=560 --text="Microsoft Office does not install natively on NovaOS and needs your own valid license/subscription.\n\n1. Open Virt-Manager, install your licensed Windows in a VM.\n2. Inside Windows, download Office from your official Microsoft account / office.com.\n3. Microsoft 365 web apps also work in Firefox with a Microsoft account.\n\nNovaOS and LibreOffice are free. No activation bypass is included." 2>/dev/null; fi
+    exec virt-manager ;;
+esac

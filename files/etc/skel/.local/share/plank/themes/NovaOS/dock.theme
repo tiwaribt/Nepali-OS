@@ -1,0 +1,36 @@
+# NovaOS 2027 Plank dock theme - original, GPL-3.0-or-later
+# Translucent dark rounded dock (macOS-like) with running-app indicators.
+[PlankTheme]
+TopRoundness=18
+BottomRoundness=18
+LineWidth=1
+OuterStrokeColor=255;;255;;255;;45
+FillStartColor=16;;24;;39;;195
+FillEndColor=16;;24;;39;;195
+InnerStrokeColor=255;;255;;255;;25
+
+[PlankDockTheme]
+TopPadding=-10
+BottomPadding=2
+LeftPadding=6
+RightPadding=6
+ItemPadding=3
+IndicatorSize=5
+IconShadowSize=2.5
+UrgentBounceHeight=1.6666666666666667
+LaunchBounceHeight=0.625
+FadeOpacity=1
+ClickTime=300
+UrgentBounceTime=600
+LaunchBounceTime=600
+ActiveTime=300
+SlideTime=300
+FadeTime=250
+HideTime=250
+GlowSize=30
+GlowTime=10000
+GlowPulseTime=2000
+UrgentHueShift=150
+ItemMoveTime=450
+CascadeHide=true
+BadgeColor=200;;16;;46;;255

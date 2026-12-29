@@ -1,0 +1,18 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+Nepal GIS starter (QGIS + GRASS + GDAL preinstalled)
+====================================================
+- Open data: OpenStreetMap Nepal extract (Geofabrik, ODbL):
+  https://download.geofabrik.de/asia/nepal.html
+  Humanitarian OSM / HOT exports: https://export.hotosm.org/
+- Official: Survey Department https://dos.gov.np/ , National Geoportal
+  and open data portals - check each dataset license before use.
+  No copyrighted map data is bundled with NovaOS.
+- Coordinate systems: WGS84 (EPSG:4326) for GPS/OSM; UTM Zone 44N
+  (EPSG:32644) west / 45N (EPSG:32645) east for measurement.
+  Everest datum (old Survey Dept maps) is NOT WGS84 - transform with
+  care and verify against control points before engineering use.
+- Template project: /usr/share/novaos/templates/gis/nepal-gis-starter.md
+- SAGA GIS: nova-pack gis | CAD: FreeCAD/LibreCAD/OpenSCAD preinstalled.
+  DWG is proprietary/limited; DXF/STEP/STL interchange recommended.

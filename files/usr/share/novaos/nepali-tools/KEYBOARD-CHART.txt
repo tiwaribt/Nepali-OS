@@ -1,0 +1,23 @@
+नेपाली Traditional / Preeti-style layout chart (printable)
+NovaOS 2027 - Developed by ::Balram.Com.Np::   Switch: Ctrl+Space
+
+Key:  q  w  e  r  t  y  u  i  o  p  [  ]  \
+      त्र ध  भ  च  त  थ  ग  ष  य  प  ृ  े  ्
+Shift Q  W  E  R  T  Y  U  I  O  P  {  }  |
+      ज्ञ ध् भ् च् त् थ् ग् क्ष य् प् रेफ ै ्र
+
+Key:  a  s  d  f  g  h  j  k  l  ;  '
+      ब  क  म  ा  न  ज  व  उ  ि  स  ु
+Shift A  S  D  F  G  H  J  K  L  :  "
+      ब् क् म् ँ  न् ज् व् ऊ  ी  स् ू
+
+Key:  z  x  c  v  b  n  m  ,  .  /
+      श  ह  अ  ख  द  ल  ङ  ,  ।  र
+Shift Z  X  C  V  B  N  M  <  >  ?
+      श् ह् ऋ ख् द्ध ल् ङ्    श्र रु
+
+Digits: 1=ज्ञ/१ 2=२ 3=घ/३ 4=द्ध/४ 5=छ/५ 6=ट/६ 7=ठ/७ 8=ड/८ 9=ढ/९ 0=ण/०
+Matras: ा=f  ि=l (typed BEFORE consonant)  ी=L  ु='  ू="  े=]  ै=}
+        ो=f]  ौ=f}  ं=+  ः=M  ्=\
+Examples: नेपाल = g]kfn    मेरो नाम = d]/f] gfd    घर = 3/    पुस्तक = k':ts
+Romanized layout: just type Roman - mero naam -> मेरो नाम, nepaal -> नेपाल.

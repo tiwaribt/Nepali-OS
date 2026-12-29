@@ -1,0 +1,14 @@
+# Nepali AI Studio preset: small-1-3b-lora (preconfigured, edit freely)
+# Developed by ::Balram.Com.Np:: - An OS for all Nepali
+preset: small-1-3b-lora
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+epochs: 3
+learning_rate: 0.0002
+batch_size: 2
+grad_accum: 8
+max_seq_len: 1024
+quantize_4bit: false
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+language: ne  # Nepali Devanagari + Roman Nepali both supported

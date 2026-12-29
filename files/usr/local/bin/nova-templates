@@ -1,0 +1,24 @@
+#!/bin/bash
+# Nova Templates gallery - Developed by ::Balram.Com.Np::
+# Original Nepali+English templates: Writer/Calc/Impress/Images/Web/Business
+set -u
+LIB=/usr/share/novaos/templates/library
+case "${1:-menu}" in
+  list) find "$LIB" -type f | sort ;;
+  copy) mkdir -p "$HOME/Templates" && cp -rn "$LIB"/* "$HOME/Templates/" && echo "Copied to ~/Templates" ;;
+  menu|*)
+    if [ -n "${DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+      c=$(zenity --list --title="Nova Templates — Developed by ::Balram.Com.Np::" \
+        --width=560 --height=380 --column="Category" \
+        "Writer (CV, nibedan, sifaris, report...)" "Calc (VAT invoice, payroll, NEPSE...)" \
+        "Impress (pitch, school, tourism...)" "Images/Infographics (SVG editable)" \
+        "Copy all to ~/Templates" 2>/dev/null) || exit 0
+      case "$c" in
+        Writer*) exec pcmanfm-qt "$LIB/writer" ;;
+        Calc*) exec pcmanfm-qt "$LIB/calc" ;;
+        Impress*) exec pcmanfm-qt "$LIB/impress" ;;
+        Images*) exec pcmanfm-qt "$LIB/images" ;;
+        Copy*) nova-templates copy ;;
+      esac
+    else nova-templates list; fi ;;
+esac

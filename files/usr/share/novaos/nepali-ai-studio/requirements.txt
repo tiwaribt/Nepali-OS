@@ -1,0 +1,11 @@
+# Nepali AI Studio training stack (installed by one-click setup into a venv)
+# CPU default: setup adds the PyTorch CPU wheel index. CUDA: setup --cuda
+torch>=2.5,<2.9
+transformers>=4.44,<5
+peft>=0.12,<0.18
+trl>=0.11,<0.20
+datasets>=2.20,<4
+accelerate>=0.34,<1.10
+sentencepiece>=0.2
+tokenizers>=0.20
+pyyaml>=6.0

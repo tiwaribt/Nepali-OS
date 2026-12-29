@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install Windows / Android / Mac App
+Comment=Universal app installer (Wine, Waydroid, Flatpak, .deb)
+Exec=nova-install-app %f
+Icon=nova-installer-app
+Categories=System;Utility;
+MimeType=application/x-ms-dos-executable;application/x-msi;application/vnd.android.package-archive;application/x-apple-diskimage;

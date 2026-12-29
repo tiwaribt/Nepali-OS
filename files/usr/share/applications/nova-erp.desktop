@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova ERP Nepal + CRM
+Comment=Finance, stock, POS/VAT, payroll, CRM, AI insights - Developed by ::Balram.Com.Np::
+Exec=qterminal -e nova-erp menu
+Icon=nova-business
+Categories=Office;Finance;

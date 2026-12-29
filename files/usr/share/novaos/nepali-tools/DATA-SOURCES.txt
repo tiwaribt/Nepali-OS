@@ -1,0 +1,21 @@
+NovaOS Nepali Tools - data sources
+Developed by ::Balram.Com.Np:: - An OS for all Nepali
+
+1. Bikram Sambat (BS) month-length table, BS 2000-2090, embedded in
+   nepali_tools.py: factual calendar data as published in
+   "nepali-calendar-js" by Sheetal Giri, MIT License,
+   https://github.com/sheetalgiri/nepali-calendar-js
+   (package.json license field: MIT; fetched 2026-12-29).
+   Anchor: BS 2000-01-01 = AD 1943-04-14.
+   Verified in NovaOS: AD 2026-12-28 = BS 2083-09-13 (Poush 13),
+   AD 2026-12-29 = BS 2083-09-14 (Poush 14), and BS<->AD round-trip
+   for every day BS 2000-2090.
+2. Holiday list: original summary of major Nepal public holidays;
+   lunar/festival dates vary by year - confirm with the official
+   government holiday notice.
+3. Preeti mapping: standard legacy Preeti font keyboard layout
+   (factual key mapping), implemented originally in nepali_tools.py.
+4. Unit factors (standard): 1 ropani = 508.72 sq m (16 aana, 64 paisa,
+   256 daam); 1 bigha = 6772.63 sq m (20 kattha, 400 dhur);
+   1 tola = 11.6638 g.
+5. Templates, keyboard help and typing lessons: original NovaOS text.

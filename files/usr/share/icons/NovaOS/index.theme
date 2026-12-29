@@ -1,0 +1,26 @@
+[Icon Theme]
+Name=NovaOS
+Comment=NovaOS 2027 original squircle icons - An OS for all Nepali - Developed by ::Balram.Com.Np::
+Inherits=Papirus,hicolor
+Directories=scalable/apps,scalable/places,scalable/mimetypes
+
+[scalable/apps]
+Size=128
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[scalable/places]
+Size=128
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[scalable/mimetypes]
+Size=128
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=MimeTypes

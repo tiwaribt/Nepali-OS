@@ -1,0 +1,87 @@
+#!/bin/bash
+# नेपाल हब - Nepal Hub: news, rashifal, NEPSE, gold/silver, forex, gov services.
+# Headlines/links only. No fabricated live data: values show source + date,
+# or last-known cached with date. No credentials stored. No investment advice.
+set -u
+SRC=/usr/share/novaos/nepal/sources.conf
+CACHE="$HOME/.cache/nova-nepal"; mkdir -p "$CACHE"
+bs_date(){
+  # Approximate BS conversion (valid range check; installer/first-run can
+  # replace with a verified calendar data package). Anchor: 2024-04-13 = 2081-01-01 BS.
+  python3 - <<'PY' 2>/dev/null || date '+%Y-%m-%d'
+import datetime
+today=datetime.date.today()
+anchor=datetime.date(2024,4,13)
+days=(today-anchor).days
+# BS year lengths 2081..2090 (approx pattern; labelled approximate in UI)
+lengths=[366,365,365,366,365,365,366,365,365,366]
+y=2081
+while days>=lengths[y-2081] if 0<=y-2081<len(lengths) else False:
+    days-=lengths[y-2081]; y+=1
+months=[31,32,31,32,31,30,30,30,29,30,29,31]
+m=0
+while m<12 and days>=months[m]:
+    days-=months[m]; m+=1
+print(f"{y}-{m+1:02d}-{days+1:02d} BS (approx)")
+PY
+}
+case "${1:-menu}" in
+  --help|-h) echo "Usage: nova-nepal-hub [menu|briefing|news|search QUERY|sources]";;
+  sources) cat "$SRC";;
+  briefing)
+    echo "🇳🇵 शुभ प्रभात - NovaOS Morning Briefing"
+    echo "An OS for all Nepali / सबै नेपालीका लागि OS - Developed by ::Balram.Com.Np::"
+    echo "आजको मिति: $(bs_date)  |  $(TZ=Asia/Kathmandu date '+%A %d %B %Y, %H:%M NPT')"
+    echo "मौसम: Kathmandu default - open Weather (DHM) in Nepal Hub"
+    echo "समाचार / राशिफल / शेयर / सुनचाँदी / विनिमय: headlines and rates"
+    echo "load from sources when online; cached items show their date."
+    echo "Rashifal is traditional/entertainment guidance, not a guarantee."
+    [ -f "$CACHE/headlines.txt" ] && { echo "-- Cached headlines --"; head -10 "$CACHE/headlines.txt"; }
+    ;;
+  news)
+    echo "Fetching Nepali news headlines (RSS, source + link only)..."
+    : > "$CACHE/headlines.txt.tmp"
+    grep '^news|' "$SRC" | while IFS='|' read -r _ name url; do
+      echo "== $name ==" >> "$CACHE/headlines.txt.tmp"
+      curl -fsSL --max-time 12 "$url" 2>/dev/null | grep -oE '<title>[^<]{8,160}</title>' | sed -E 's/<\/?title>//g' | head -6 >> "$CACHE/headlines.txt.tmp" || echo "(feed unavailable: $url)" >> "$CACHE/headlines.txt.tmp"
+    done
+    mv "$CACHE/headlines.txt.tmp" "$CACHE/headlines.txt"
+    echo "Updated: $(date -Is)" >> "$CACHE/headlines.txt"
+    cat "$CACHE/headlines.txt"
+    ;;
+  search)
+    shift; q="$*"
+    echo "नेपाल खोज: $q"
+    case "$(echo "$q" | tr '[:upper:]' '[:lower:]')" in
+      *sun*|*gold*|*चाँदी*|*सुन*) echo "Answer card: Gold/Silver - see FENEGOSIDA (source+date in Hub). Calculator: 1 tola = 11.664g"; grep -i 'gold' "$SRC";;
+      *nepse*|*share*|*शेयर*) echo "Answer card: NEPSE - index/watchlist in Hub (delayed data, no investment advice)"; grep -i 'share' "$SRC";;
+      *passport*|*राहदानी*) echo "Government: e-Passport - confirm documents/steps on official site"; grep -i passport "$SRC";;
+      *rashifal*|*राशिफल*) echo "राशिफल: select your राशि in Nepal Hub; source-linked, entertainment guidance";;
+      *news*|*समाचार*|*khabar*) nova-nepal-hub news | head -30;;
+      *) echo "Grouped results: News / Government / Share-Gold-Forex / Websites"
+         grep -i "$q" "$SRC" || echo "No local match - opening web search (Nepal-focused) in Firefox"
+         command -v firefox-esr >/dev/null && [ -n "${DISPLAY:-}" ] && firefox-esr "https://duckduckgo.com/?q=$(printf %s "$q Nepal" | sed 's/ /+/g')" >/dev/null 2>&1 & ;;
+    esac
+    ;;
+  menu|*)
+    choice=$(printf '%s\n' "📰 मुख्य समाचार (News headlines)" "🌅 Morning Briefing (आजको सारांश)" \
+      "♈ राशिफल / पञ्चाङ्ग" "📈 शेयर / NEPSE" "🥇 सुनचाँदी (Gold/Silver)" \
+      "💱 विनिमय दर (NRB Forex)" "🏛 सरकारी सेवा (Gov Services)" \
+      "🌦 मौसम (Weather DHM)" "🔍 नेपाल खोज (Search Nepal)" "🚨 आपतकालीन नम्बर" \
+      "ℹ About NovaOS — Developed by ::Balram.Com.Np::" \
+      | rofi -dmenu -i -p "नेपाल हब Nepal Hub • सबै नेपालीका लागि OS" -theme-str 'window {width: 52%; border-radius: 18px;}')
+    case "$choice" in
+      *समाचार*) qterminal -e sh -c 'nova-nepal-hub news; read -p "Press Enter"' ;;
+      *Briefing*) qterminal -e sh -c 'nova-nepal-hub briefing; read -p "Press Enter"' ;;
+      *राशिफल*) firefox-esr "https://www.hamropatro.com/rashifal" ;;
+      *NEPSE*) firefox-esr "https://www.nepalstock.com.np" ;;
+      *सुनचाँदी*) firefox-esr "https://fenegosida.org" ;;
+      *विनिमय*) firefox-esr "https://www.nrb.org.np/forex/" ;;
+      *सरकारी*) qterminal -e sh -c 'grep "^gov|" /usr/share/novaos/nepal/sources.conf; echo; echo "Anti-phishing: check official .gov.np domain. Never share OTP/password."; read -p "Press Enter"' ;;
+      *मौसम*) firefox-esr "https://www.dhm.gov.np" ;;
+      *खोज*) q=$(printf '' | rofi -dmenu -p "नेपाल खोज / Search Nepal"); [ -n "$q" ] && qterminal -e nova-nepal-hub search "$q" ;;
+      *आपतकालीन*) zenity --info --title="आपतकालीन" --width=420 --text="Police: 100\nAmbulance: 102\nFire: 101\nTraffic Police: 103\nWomen/Children Helpline: 1145" 2>/dev/null || echo "Police 100, Ambulance 102, Fire 101" ;;
+      *"About NovaOS"*) exec nova-about ;;
+    esac
+    ;;
+esac

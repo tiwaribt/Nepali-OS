@@ -1,0 +1,29 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+NovaOS 2027 Prototype - Licenses and Source
+============================================
+NovaOS itself needs no paid license. It is built only from official Debian 13
+(trixie) packages, preferring Debian "main" (DFSG-free). No Microsoft Windows,
+macOS, Google apps, leaked source code, or proprietary Office/Acrobat code is
+included. Original NovaOS name, logo, icons and wallpaper only.
+
+Major components (see each package's /usr/share/doc/PACKAGE/copyright):
+  Linux kernel            GPL-2.0 (with syscall exception)
+  Debian base system      various free licenses (DFSG)
+  LXQt / Openbox / labwc  LGPL / GPL / MIT-style
+  Wine / DXVK / VKD3D     LGPL / zlib / MIT-style
+  Waydroid                GPL-3.0 (Android image downloaded by user; no GApps)
+  LibreOffice             MPL-2.0 / LGPL
+  Firefox ESR             MPL-2.0
+  VLC / FFmpeg            GPL / LGPL
+  QEMU / libvirt          GPL / LGPL (Windows VM needs your own Windows license)
+  Calamares installer     GPL-3.0
+  Papirus icons           GPL-3.0
+  winetricks (contrib)    GPL; it can download Microsoft redistributables only
+                          if YOU choose to run it - those are not preinstalled.
+Source code: available from Debian (apt source PACKAGE, snapshot.debian.org,
+sources.debian.org) and each upstream project. Debian package copyright files
+in the installed system are the authoritative license texts.
+Optional proprietary firmware/drivers (Driver Center) are NOT part of the
+default open-source ISO; installing them is the user's explicit choice.

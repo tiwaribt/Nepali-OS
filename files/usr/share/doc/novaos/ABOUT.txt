@@ -1,0 +1,27 @@
+NovaOS 2027 Prototype
+An OS for all Nepali / सबै नेपालीका लागि OS
+
+Developed by ::Balram.Com.Np::
+
+Nepal-first, AI-native, open-source prototype operating system based on
+Debian 13 (trixie), amd64. Mac-like layout + Windows-11-like Start menu
+with original NovaOS branding only. It is not Windows and contains no
+Microsoft, Apple, Google, or leaked code, and no activation bypass.
+
+Highlights: bootable live/installer ISO (BIOS + UEFI, Calamares),
+LibreOffice, Nova PDF Studio, VLC, 7-Zip, Firefox ESR, Chromium,
+Wine (many Windows apps), Waydroid (many Android APKs), QEMU/KVM tools
+for your own licensed Windows (Microsoft Store/UWP), Driver Center,
+Compatibility Center, Universal App Installer, Nova AI (local-first,
+learning off by default), and नेपाल हब Nepal Hub (news, rashifal,
+NEPSE, gold/silver, NRB forex, government services, Nepali search).
+
+Honest limits: no legal OS runs literally all Windows, Mac, Android and
+Microsoft Store apps. Mac GUI support is experimental/documented-only.
+Windows/Mac drivers cannot install directly; Driver Center maps hardware
+to native Linux drivers/firmware. Optional proprietary firmware is
+clearly labelled and not installed by default.
+
+Licenses: NovaOS scripts/overlay are GPL-3.0-or-later; Debian packages
+retain their own licenses (see LICENSES.txt). Full source is published
+as the NovaOS-2027 repository so anyone can build, audit and contribute.

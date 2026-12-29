@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova PDF Studio
+Comment=Okular, PDF Arranger, Xournal++, Draw, OCR - open-source PDF suite
+Exec=nova-pdf-studio %f
+Icon=application-pdf
+Categories=Office;Graphics;
+MimeType=application/pdf;

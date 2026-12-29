@@ -1,0 +1,15 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+Nepali business tools (GnuCash + LibreOffice preinstalled)
+===========================================================
+Templates: /usr/share/novaos/templates/business/ (VAT invoice 13%,
+quotation, ledger, payroll, inventory - original, BS/AD date fields).
+Nepal fiscal year: Shrawan 1 to Ashadh end (mid-July to mid-July).
+Official links only (no credentials stored by NovaOS):
+  IRD tax/PAN: https://ird.gov.np/  Nagarik App: https://nagarikapp.gov.np/
+  eSewa: https://esewa.com.np/  Khalti: https://khalti.com/
+ERP (heavy server apps, one-click guidance): Dolibarr, Tryton, ERPNext
+official sites; install in Nova Web Stack/Podman, localhost first.
+Verify current VAT/PAN rules with IRD/your accountant - templates are
+starting points, not tax advice.

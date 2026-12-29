@@ -1,0 +1,15 @@
+NovaOS Printers and Scanners - Developed by ::Balram.Com.Np::
+An OS for all Nepali. Windows-like: Settings > Printers / system-config-printer.
+Preinstalled: CUPS, cups-filters, Gutenprint, Epson ESC/P-R (escpr),
+HP HPLIP + hpcups, IPP Everywhere/AirPrint, ipp-usb, SANE airscan,
+Simple Scan, foomatic where available.
+Brands: Canon, HP, Brother, Epson, Pantum, Sharp, Toshiba, Samsung,
+Xerox, Kyocera, Ricoh, Lexmark. Try IPP Everywhere first (most modern
+Wi-Fi/USB models). Some Canon/Brother/Pantum/Sharp/Toshiba models need
+official vendor proprietary driver: Driver Center > Printers gives
+one-click official download guidance with license warning. Proprietary
+drivers are not bundled in GitHub source.
+Add USB: plug in, power on, Printers > Add > select > Test Page.
+Add Wi-Fi: same network, Printers > Add > Network/IPP > Test Page.
+Scanner: Simple Scan > select MFP > scan. Sharing OFF by default.
+Print to PDF, duplex/color/paper presets, queue pause/cancel supported.

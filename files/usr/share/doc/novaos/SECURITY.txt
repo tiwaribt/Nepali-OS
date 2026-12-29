@@ -1,0 +1,24 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+NovaOS Security - what is actually enabled (no "most secure"/unhackable claims)
+===============================================================================
+- Secure Boot: ISO uses Debian signed shim + signed GRUB + signed kernel.
+  Keep Secure Boot ON if your PC accepts it; disable only if boot fails.
+- Firewall: UFW enabled, deny incoming / allow outgoing by default.
+- AppArmor: enabled with packaged profiles (check: sudo aa-status).
+- No SSH server, no telemetry/analytics in NovaOS itself.
+- Automatic security updates: unattended-upgrades (Debian security archive).
+- Verified packages only: APT signature checking, official Debian repos.
+- Disk encryption: LUKS option in the installer (erase-disk). Use a strong
+  passphrase; if you forget it, data cannot be recovered.
+- Installed system: sudo requires your password. Live session autologin with
+  user "nova", password "live" is PROTOTYPE-ONLY for trying/installing - never use it as
+  your installed password. Screen lock is available (Super+L).
+- Firefox: telemetry disabled by default policy.
+- Kernel hardening sysctls: restricted dmesg, ptrace scope, unprivileged BPF
+  disabled where it does not break the desktop.
+- Flatpak apps are sandboxed. Wine and Waydroid apps are NOT fully sandboxed:
+  only install apps from trusted sources.
+- ClamAV antivirus is optional (heavy): sudo apt install clamav clamtk
+- Back up your files. No system is unhackable; updates + backups matter most.

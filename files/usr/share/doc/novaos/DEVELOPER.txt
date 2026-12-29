@@ -1,0 +1,16 @@
+NovaOS 2027 Prototype - An OS for all Nepali / सबै नेपालीका लागि OS
+Developed by ::Balram.Com.Np::
+
+Developer stack (preinstalled core)
+====================================
+Git + Git LFS + GitHub CLI (gh), Mercurial, Subversion, Fossil, gitg, Meld
+Python 3 + pip + venv + pipx, JupyterLab/Notebook (localhost, token)
+Node.js + npm, PHP + Composer, Go, Java JDK, Kotlin, Gradle, adb/fastboot
+kubectl + kustomize + kubectx, Podman (rootless containers)
+Apache/Nginx/Caddy/lighttpd, PHP-FPM, MariaDB, PostgreSQL, Redis, Adminer
+Postfix/Dovecot mail - ALL services OFF by default, localhost first.
+Packs: nova-pack developer|android|swift|kubernetes|server|webdesign|xampp
+Honest limits: Android Studio/Flutter/Swift/Rust are heavy official
+downloads (packs). Xcode, macOS SDK, SwiftUI/UIKit, iOS simulator and
+App Store signing require a Mac with Xcode - cannot preinstall legally.
+Templates: /usr/share/novaos/templates/dev/ and templates/web/

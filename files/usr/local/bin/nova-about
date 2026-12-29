@@ -1,0 +1,36 @@
+#!/bin/bash
+# About NovaOS 2027 Prototype.
+# Developed by ::Balram.Com.Np:: - An OS for all Nepali / सबै नेपालीका लागि OS
+set -u
+KERNEL="$(uname -r 2>/dev/null || echo unknown)"
+TEXT="NovaOS 2027 Prototype
+An OS for all Nepali / सबै नेपालीका लागि OS
+
+Developed by ::Balram.Com.Np::
+
+Nepal-first, AI-native, open-source prototype based on Debian 13.
+Kernel: $KERNEL
+Desktop: LXQt (Mac-like top bar/Dock + Windows-11-like Start, original design)
+
+Inside: नेपाल हब (news, rashifal, NEPSE, gold/silver, forex, government
+services), Nova AI (local-first, learning off by default), LibreOffice,
+Nova PDF Studio, VLC, 7-Zip, Firefox ESR, Chromium, Wine, Waydroid,
+Driver Center, Compatibility Center, Calamares installer.
+
+Honest limits: not every Windows/Mac/Android/Microsoft Store app runs
+directly. Store/UWP needs your own licensed Windows (VM tools included).
+Mac GUI apps are experimental/documented-only. Windows/Mac drivers cannot
+install directly - use Driver Center for native Linux drivers/firmware.
+
+NovaOS itself is free and open-source; no paid license, no activation
+bypass, no telemetry. Debian packages keep their own licenses - see
+/usr/share/doc/novaos/LICENSES.txt and each package copyright file.
+Full source: see the NovaOS-2027 source repository (GitHub-ready)."
+case "${1:-}" in
+  --help|-h) echo "Usage: nova-about [--text]"; exit 0 ;;
+  --text) printf '%s\n' "$TEXT"; exit 0 ;;
+esac
+if [ -n "${DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+  zenity --info --title="About NovaOS" --width=560 --text="$TEXT" 2>/dev/null && exit 0
+fi
+printf '%s\n' "$TEXT"

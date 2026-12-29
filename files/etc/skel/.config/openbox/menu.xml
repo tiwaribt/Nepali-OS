@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="NovaOS">
+    <item label="NovaOS Start"><action name="Execute"><command>nova-start</command></action></item>
+    <item label="Search / Launchpad"><action name="Execute"><command>nova-search</command></action></item>
+    <item label="Files"><action name="Execute"><command>pcmanfm-qt</command></action></item>
+    <separator/>
+    <item label="Install Windows / Android / Mac App"><action name="Execute"><command>nova-install-app</command></action></item>
+    <item label="Compatibility Center"><action name="Execute"><command>nova-compat-center</command></action></item>
+    <item label="Control Center"><action name="Execute"><command>nova-control</command></action></item>
+    <item label="Display Settings"><action name="Execute"><command>lxqt-config-monitor</command></action></item>
+    <item label="Change Wallpaper"><action name="Execute"><command>lxqt-config-appearance</command></action></item>
+    <separator/>
+    <item label="Install NovaOS"><action name="Execute"><command>nova-installer</command></action></item>
+  </menu>
+</openbox_menu>

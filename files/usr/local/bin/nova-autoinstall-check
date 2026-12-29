@@ -1,0 +1,6 @@
+#!/bin/bash
+# If user chose "Install NovaOS" in boot menu, launch installer after desktop loads.
+if grep -q 'nova-install=1' /proc/cmdline 2>/dev/null; then
+  sleep 3
+  exec nova-installer
+fi

@@ -1,0 +1,15 @@
+NovaOS Nepali Dictionary - data license notice
+Developed by ::Balram.Com.Np:: - An OS for all Nepali
+
+Data source: kaikki.org Nepali dictionary JSONL, downloaded 2026-12-29 from
+  https://kaikki.org/dictionary/Nepali/kaikki.org-dictionary-Nepali.jsonl
+kaikki.org extracts this data from the English Wiktionary
+(https://en.wiktionary.org). Wiktionary text is available under the
+Creative Commons Attribution-ShareAlike (CC BY-SA) license and the GNU
+Free Documentation License (GFDL); attribution to Wiktionary contributors
+is required and derivative data must be shared under the same terms.
+This SQLite database (nepali-dictionary.sqlite) is a trimmed derivative
+(word, romanization, part of speech, IPA, English glosses,
+synonyms/antonyms/examples, short etymology) built by build-dictionary.py.
+No copyrighted/proprietary dictionary data is included.
+Entry pages: https://en.wiktionary.org/wiki/<word>#Nepali

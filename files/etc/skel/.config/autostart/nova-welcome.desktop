@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Welcome
+Exec=nova-welcome --first-run
+Icon=nova-logo
+X-GNOME-Autostart-enabled=true

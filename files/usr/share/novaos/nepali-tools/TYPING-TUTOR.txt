@@ -1,0 +1,22 @@
+नेपाली टाइपिङ अभ्यास / Nepali Typing Tutor Lessons
+NovaOS 2027 - Developed by ::Balram.Com.Np::   Switch keyboard: Ctrl+Space
+Open a text editor, switch to Nepali Traditional, and type each line
+slowly and correctly first; speed comes later. १५ मिनेट दैनिक अभ्यास।
+
+Lesson 1 - Home row (a s d f / j k l ;)
+  बकमा  नजवि  बस  कम  नाम  बल  जल  सक
+Lesson 2 - Top row (q w e r t y u i o p)
+  चत  थग  यप  भच  त्र  धभ  पढ  गर  तर
+Lesson 3 - Bottom row (z x c v b n m)
+  शह  अख  दल  मल  हल  खल  घर  भर
+Lesson 4 - Matras (ा ि ी ु ू े ै ो ौ)
+  मामा  काका  दिदी  दाजु  बुबा  आमा  मेरो  तेरो  कैले  मौका
+Lesson 5 - Words
+  नेपाल  काठमाडौं  विद्यालय  पुस्तक  साथी  परिवार  सरकार  जनता
+Lesson 6 - Sentences
+  मेरो नाम राम हो। म नेपालमा बस्छु। मलाई नेपाली भाषा मन पर्छ।
+  आज मौसम राम्रो छ। हामी विद्यालय जान्छौं। धन्यवाद।
+Lesson 7 - Romanized layout (switch layout, type Roman)
+  mero naam ram ho. ma nepaal maa baschhu. dhanyabaad.
+Lesson 8 - Numbers and dates
+  २०८३ साल पुस १४ गते  ९८४१२३४५६७  रु. १,०००

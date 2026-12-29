@@ -1,0 +1,27 @@
+#!/bin/bash
+# NovaOS Control Center / Quick Settings (original design).
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-control  (quick settings)"; exit 0; fi
+vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf "%d%%", $2*100}')
+wifi=$(nmcli -t -f STATE general 2>/dev/null)
+choice=$(printf '%s\n' \
+  "📶  Wi-Fi / Network: ${wifi:-unknown}  (open settings)" \
+  "🔊  Volume: ${vol:-?}  +10%" "🔉  Volume -10%" "🔇  Mute / Unmute" \
+  "☀  Brightness +10%" "🌙  Brightness -10%" \
+  "🖥  Display Settings" "🎧  Sound Settings" "🔋  Power / Battery" \
+  "🛡  Security Center" "🧩  Compatibility Center" "⚙  All Settings" "🔒  Lock Screen" \
+  | rofi -dmenu -i -p "Control Center" -theme-str 'window {width: 38%; border-radius: 18px;}')
+case "$choice" in
+  *Wi-Fi*) exec nm-connection-editor ;;
+  *"+10%"*Volume*|*"Volume:"*) wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%+ ;;
+  *"Volume -10%"*) wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%- ;;
+  *Mute*) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+  *"Brightness +"*) brightnessctl set +10% 2>/dev/null || xbacklight -inc 10 ;;
+  *"Brightness -"*) brightnessctl set 10%- 2>/dev/null || xbacklight -dec 10 ;;
+  *Display*) exec lxqt-config-monitor ;;
+  *Sound*) exec pavucontrol-qt ;;
+  *Power*) exec lxqt-config-powermanagement ;;
+  *"Security Center"*) exec nova-security-center ;;
+  *"Compatibility"*) exec nova-compat-center ;;
+  *"All Settings"*) exec lxqt-config ;;
+  *Lock*) exec loginctl lock-session ;;
+esac

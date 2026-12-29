@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ArtCraft Apps Catalog
+Comment=18 Crafting Apps + Studio + Launcher, official getartcraft.com - Developed by ::Balram.Com.Np::
+Exec=qterminal -e sh -c 'nova-artcraft; read -p "Press Enter"'
+Icon=nova-artcraft
+Categories=Graphics;Utility;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Remote Support (AnyDesk/TeamViewer optional)
+Comment=Open-source Remmina preinstalled; proprietary AnyDesk/TeamViewer one-click official - Developed by ::Balram.Com.Np::
+Exec=nova-remote-support menu
+Icon=nova-remote-support
+Categories=Network;Utility;

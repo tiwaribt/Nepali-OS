@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=About NovaOS
+Comment=NovaOS 2027 Prototype - Developed by ::Balram.Com.Np:: - An OS for all Nepali
+Exec=nova-about
+Icon=nova-logo
+Categories=System;Utility;

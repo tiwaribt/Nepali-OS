@@ -1,0 +1,18 @@
+#!/bin/bash
+# NovaOS Security Center: shows real status, makes no "unhackable" claims.
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-security-center"; exit 0; fi
+report="NovaOS Security Center
+======================
+Firewall (UFW): $(ufw status 2>/dev/null | head -3 || echo 'status needs sudo; default policy: deny incoming, allow outgoing')
+AppArmor: $(aa-status --enabled 2>/dev/null && echo enabled || echo 'check: sudo aa-status')
+Listening services: $(ss -tlnH 2>/dev/null | wc -l) TCP listener(s) - SSH server is NOT installed.
+Automatic security updates: unattended-upgrades (Debian security archive).
+Disk encryption: choose LUKS encryption in the installer (erase-disk option).
+Secure Boot: signed Debian shim/GRUB/kernel on the ISO; keep Secure Boot ON if your PC accepts it.
+Passwords: use a strong, unique password. Live session password is prototype-only.
+Apps: install only from trusted sources. Flatpak apps are sandboxed; Wine/Android apps are not fully sandboxed.
+No telemetry/analytics is included in NovaOS itself. Firefox is set to disable telemetry.
+No system is 'most secure' or unhackable - keep updates on and back up your files."
+if command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+  zenity --info --title="NovaOS Security Center" --width=640 --text="$report" 2>/dev/null
+else echo "$report"; fi

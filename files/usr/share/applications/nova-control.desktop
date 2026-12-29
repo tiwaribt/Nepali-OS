@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+Comment=Wi-Fi, volume, brightness, quick settings
+Exec=nova-control
+Icon=preferences-system
+Categories=Settings;System;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install NovaOS
+Comment=Install NovaOS 2027 Prototype to this computer (live mode)
+Exec=nova-installer
+Icon=nova-installer-app
+Categories=System;

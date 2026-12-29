@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=नेपाली उपकरण (Nepali Tools)
+Comment=BS calendar, Preeti/Roman converters, units, keyboard help - Developed by ::Balram.Com.Np::
+Exec=nova-nepali-tools menu
+Icon=nova-nepali-tools
+Categories=Education;Office;Utility;
+Terminal=false

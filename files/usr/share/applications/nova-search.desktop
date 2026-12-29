@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Search / Launchpad
+Comment=Search and launch apps (Super+Space)
+Exec=nova-search
+Icon=system-search
+Categories=System;Utility;

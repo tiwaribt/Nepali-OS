@@ -1,0 +1,8 @@
+#!/bin/bash
+# NovaOS Compatibility Center
+DOC=/usr/share/doc/novaos/COMPATIBILITY.txt
+if [ "${1:-}" = "--help" ]; then echo "Usage: nova-compat-center  (opens compatibility guide)"; exit 0; fi
+if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then
+  zenity --text-info --title="NovaOS Compatibility Center" --width=760 --height=560 --filename="$DOC" 2>/dev/null && exit 0
+fi
+cat "$DOC"

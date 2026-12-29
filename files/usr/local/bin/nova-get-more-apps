@@ -1,0 +1,24 @@
+#!/bin/bash
+# Curated optional heavy apps - installed only when the user chooses (keeps ISO lean).
+# Usage: nova-get-more-apps [inkscape|audacity|obs|kdenlive|blender|krita|cheese|list]
+set -u
+case "${1:-list}" in
+  list|--help) cat <<'EOF'
+Optional apps (not preinstalled, to keep NovaOS light). Install with:
+  nova-get-more-apps inkscape   # vector graphics
+  nova-get-more-apps audacity   # audio editor
+  nova-get-more-apps obs        # streaming/recording (OBS Studio)
+  nova-get-more-apps kdenlive   # video editor
+  nova-get-more-apps blender    # 3D
+  nova-get-more-apps krita      # digital painting
+  nova-get-more-apps cheese     # webcam
+Or browse the App Store (Discover + Flatpak) for thousands more.
+Discord/Telegram/Signal/Zoom/Teams: use web versions or Flatpak from App Store.
+EOF
+    ;;
+  inkscape|audacity|krita|cheese) exec sudo apt install -y "$1" ;;
+  obs) exec sudo apt install -y obs-studio ;;
+  kdenlive) exec sudo apt install -y kdenlive ;;
+  blender) exec sudo apt install -y blender ;;
+  *) echo "Unknown option: $1 (try: nova-get-more-apps list)"; exit 1 ;;
+esac
